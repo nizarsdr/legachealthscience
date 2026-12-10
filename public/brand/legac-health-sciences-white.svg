@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" fill="none" role="img" aria-label="LegaC Health Sciences">
+  <g stroke="#FFFFFF" stroke-width="1">
+    <circle cx="24" cy="24" r="17"/>
+    <path d="M24 1.5V46.5"/>
+    <path d="M1.5 24H46.5" stroke-opacity="0.55"/>
+    <path d="M24 7C31 11 31 15 24 19S17 27 24 31S31 37 24 41"/>
+    <path d="M24 7C17 11 17 15 24 19S31 27 24 31S17 37 24 41" stroke-opacity="0.55"/>
+    <path d="M21.6 24L24 38L26.4 24"/>
+  </g>
+  <path d="M24 10L26.4 24H21.6Z" fill="#FFFFFF"/>
+  <text x="62" y="25" fill="#FFFFFF" font-family="'Neue Haas Grotesk Display Pro','Inter Tight','Helvetica Neue',Arial,sans-serif" font-size="27" letter-spacing="-0.9">LegaC</text>
+  <text x="63" y="40" fill="#FFFFFF" font-family="'Neue Haas Grotesk Text Pro','Inter Tight','Helvetica Neue',Arial,sans-serif" font-size="8.5" font-weight="500" letter-spacing="1.9">HEALTH SCIENCES</text>
+</svg>
