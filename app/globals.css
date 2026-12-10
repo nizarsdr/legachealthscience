@@ -395,3 +395,14 @@ body {
 }
 .field:focus-within .field-line { transform: scaleX(1); }
 .field :focus-visible { outline: none; }
+
+/* ─── Preloader ────────────────────────────────────────────────────────── */
+.no-intro .preloader { display: none; }
+.preloader [data-stroke] { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.preloader [data-fill] { opacity: 0; }
+
+/* ─── Hero entrance: hidden only when JS is running and motion is allowed ─ */
+.js:not(.rm):not(.lhs-failsafe) [data-hero-line] > span { transform: translateY(105%); }
+.js:not(.rm):not(.lhs-failsafe) [data-hero-fade] { opacity: 0; }
+.has-cursor, .has-cursor a, .has-cursor button { cursor: none; }
+.has-cursor input, .has-cursor textarea, .has-cursor select { cursor: text; }

@@ -2,6 +2,10 @@ import { getContent, type Locale } from "@/content";
 import { Nav } from "@/components/chrome/Nav";
 import { Footer } from "@/components/chrome/Footer";
 import { Grain } from "@/components/chrome/Grain";
+import { Preloader } from "@/components/chrome/Preloader";
+import { SmoothScroll } from "@/components/chrome/SmoothScroll";
+import { ScrollProgress } from "@/components/chrome/ScrollProgress";
+import { Cursor } from "@/components/chrome/Cursor";
 import { Hero } from "@/components/sections/Hero";
 import { Approach } from "@/components/sections/Approach";
 import { Companies } from "@/components/sections/Companies";
@@ -19,6 +23,9 @@ export default async function Page({ params }: { params: Promise<{ locale: Local
       <a href="#main" className="sr-only-focusable fixed left-4 top-4 z-[100] bg-[var(--bg)] px-4 py-3 t-label">
         {c.nav.skip}
       </a>
+      <SmoothScroll />
+      <Preloader label={`LegaC ${c.brand.descriptor} · ${c.brand.hqCoords}`} />
+      <ScrollProgress />
       <Nav c={c} locale={locale} />
       <main id="main">
         <Hero c={c} />
@@ -32,6 +39,7 @@ export default async function Page({ params }: { params: Promise<{ locale: Local
       </main>
       <Footer c={c} locale={locale} />
       <Grain />
+      <Cursor />
     </>
   );
 }

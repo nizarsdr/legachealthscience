@@ -42,8 +42,11 @@ export const viewport: Viewport = {
   ],
 };
 
-/** Sets data-theme before first paint so there is no flash of the wrong theme. */
-const themeScript = `(function(){try{var t=localStorage.getItem('lhs-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})();`;
+/**
+ * Runs before first paint: sets theme, flags JS / reduced motion, and skips the
+ * preloader on repeat visits. A 5s failsafe reveals content if JS stalls.
+ */
+const themeScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('lhs-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.dataset.theme=t;var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm)d.classList.add('rm');if(rm||localStorage.getItem('lhs-intro'))d.classList.add('no-intro')}catch(e){}setTimeout(function(){if(!window.__lhsReady)d.classList.add('lhs-failsafe')},5000)})();`;
 
 export default async function LocaleLayout({
   children,
