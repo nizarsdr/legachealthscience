@@ -16,6 +16,7 @@ export function Nav({ c, locale }: { c: Content; locale: Locale }) {
   const [active, setActive] = useState<string>("");
   const [scrolled, setScrolled] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [overNavy, setOverNavy] = useState(false);
 
   useEffect(() => {
     setTheme((document.documentElement.dataset.theme as "light" | "dark") || "light");
@@ -23,22 +24,45 @@ export function Nav({ c, locale }: { c: Content; locale: Locale }) {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
+    // Active item: whichever section crosses the middle of the viewport.
+    // Sections without a nav item (hero, presence) clear the highlight.
+    const sections = [...document.querySelectorAll<HTMLElement>("main > section[id]")];
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: "-45% 0px -50% 0px" },
     );
-    c.nav.items.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (el) io.observe(el);
-    });
+    sections.forEach((el) => io.observe(el));
+
+    // Bar theme: navy while a navy section sits under the bar.
+    const under = new Set<Element>();
+    let navyIo: IntersectionObserver | null = null;
+    const watchNavy = () => {
+      navyIo?.disconnect();
+      under.clear();
+      navyIo = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => (e.isIntersecting ? under.add(e.target) : under.delete(e.target)));
+          setOverNavy(under.size > 0);
+        },
+        { rootMargin: `0px 0px -${Math.max(0, innerHeight - 64)}px 0px` },
+      );
+      document.querySelectorAll(".theme-navy:not(#mobile-menu)").forEach((el) => navyIo!.observe(el));
+    };
+    watchNavy();
+    window.addEventListener("resize", watchNavy);
     return () => {
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", watchNavy);
       io.disconnect();
+      navyIo?.disconnect();
     };
   }, [c.nav.items]);
 
-  // Lock scroll + close on Escape while the overlay is open
+  // Lock scroll (native + Lenis) and close on Escape while the overlay is open
   useEffect(() => {
+    const lenis = (window as Window & { __lenis?: { stop(): void; start(): void } }).__lenis;
+    if (open) lenis?.stop();
+    else lenis?.start();
     document.documentElement.style.overflow = open ? "hidden" : "";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
@@ -55,7 +79,7 @@ export function Nav({ c, locale }: { c: Content; locale: Locale }) {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-700 ${
+        className={`fixed inset-x-0 top-0 z-50 text-[var(--fg)] transition-[background-color,border-color,color] duration-700 ${overNavy && !open ? "theme-navy" : ""} ${
           scrolled && !open ? "border-b border-[var(--rule)] bg-[var(--bg)]/90 backdrop-blur-md" : "border-b border-transparent"
         }`}
         style={{ height: "var(--nav-h)" }}

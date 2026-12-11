@@ -14,15 +14,21 @@ export function ContactForm({ f }: { f: F }) {
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const form = e.currentTarget;
+    // PLACEHOLDER guard: no live Formspree form configured yet
+    if (f.endpoint.includes("XXXXXXXX")) {
+      setState("error");
+      return;
+    }
     setState("sending");
     try {
       const res = await fetch(f.endpoint, {
         method: "POST",
-        body: new FormData(e.currentTarget),
+        body: new FormData(form),
         headers: { Accept: "application/json" },
       });
       setState(res.ok ? "ok" : "error");
-      if (res.ok) e.currentTarget.reset();
+      if (res.ok) form.reset();
     } catch {
       setState("error");
     }
@@ -51,9 +57,16 @@ export function ContactForm({ f }: { f: F }) {
         <label htmlFor="f-message">{f.message}</label>
         <span className="field-line" aria-hidden />
       </div>
+      <p className="pt-6 t-mono muted">
+        {f.privacyNote}{" "}
+        <button type="button" data-legal="privacy" className="link-wipe" style={{ color: "var(--fg)" }}>
+          {f.privacyLink}
+        </button>
+        .
+      </p>
       <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       <div className="flex flex-col gap-4 pt-8 sm:flex-row sm:items-center sm:justify-between">
-        <button type="submit" className="btn" disabled={state === "sending"}>
+        <button type="submit" className="btn" data-magnetic disabled={state === "sending"}>
           {state === "sending" ? f.sending : f.submit} <span aria-hidden>→</span>
         </button>
         <p className="t-mono muted" role="status" aria-live="polite">

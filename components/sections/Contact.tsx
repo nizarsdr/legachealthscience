@@ -9,11 +9,11 @@ export function Contact({ c }: { c: Content }) {
     <section id="contact" aria-labelledby="contact-title" className="section">
       <div className="wrap">
         <SectionHead index={s.index} label={s.label} />
-        <h2 id="contact-title" className="t-display mt-16 md:mt-24">
+        <h2 id="contact-title" data-reveal data-reveal-hover className="t-display mt-16 md:mt-24">
           {s.headline}
         </h2>
         <div className="grid12 mt-16 md:mt-24 gap-y-14">
-          <div className="col-span-12 md:col-span-5 lg:col-span-4 space-y-6">
+          <div data-fade className="col-span-12 md:col-span-5 lg:col-span-4 space-y-6">
             <p className="t-lead">{s.intro}</p>
             <p className="t-body border-l border-[var(--rule-strong)] pl-4">{s.notice}</p>
             <address className="not-italic pt-8 border-t border-[var(--rule)] text-[15px] leading-relaxed">

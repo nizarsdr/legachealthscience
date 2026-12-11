@@ -11,11 +11,11 @@ import { WorldMap } from "./WorldMap";
 export function Presence({ c }: { c: Content }) {
   const p = c.presence;
   return (
-    <section id="presence" aria-labelledby="presence-title" className="section theme-navy" style={{ background: "var(--bg)" }}>
+    <section id="presence" aria-labelledby="presence-title" data-bg-shift className="section theme-navy" style={{ background: "var(--bg)" }}>
       <div className="wrap">
         <SectionHead index={p.index} label={p.label} aside={c.brand.hqCoords} />
         <div className="grid12 mt-16 md:mt-24">
-          <h2 id="presence-title" className="t-h1 col-span-12 lg:col-start-2 lg:col-span-8">
+          <h2 id="presence-title" data-reveal className="t-h1 col-span-12 lg:col-start-2 lg:col-span-8">
             {p.title}
           </h2>
         </div>

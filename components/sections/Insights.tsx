@@ -8,12 +8,12 @@ export function Insights({ c }: { c: Content }) {
     <section id="insights" aria-labelledby="insights-title" className="section">
       <div className="wrap">
         <SectionHead index={s.index} label={s.label} />
-        <h2 id="insights-title" className="t-h1 mt-16 md:mt-24 grid12">
-          <span className="col-span-12 lg:col-start-2 lg:col-span-8">{s.title}</span>
-        </h2>
+        <div className="grid12 mt-16 md:mt-24">
+          <h2 id="insights-title" data-reveal className="t-h1 col-span-12 lg:col-start-2 lg:col-span-8">{s.title}</h2>
+        </div>
         <ul className="mt-16 md:mt-24 grid grid-cols-1 gap-y-12 sm:grid-cols-2 lg:grid-cols-4 gap-x-[var(--gutter)]">
           {s.items.map((a, i) => (
-            <li key={a.title}>
+            <li key={a.title} data-fade>
               <a href="#" className="group block">
                 <div className="relative aspect-[4/5] overflow-hidden border border-[var(--rule)] bg-[var(--bg-alt)]">
                   <Plate seed={i} />

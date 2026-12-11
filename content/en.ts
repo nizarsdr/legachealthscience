@@ -9,6 +9,9 @@
  */
 
 export const en = {
+  /** Language of this dictionary (used for <html lang>). */
+  lang: "en",
+
   meta: {
     title: "LegaC Health Sciences · Swiss health science & longevity group",
     description:
@@ -165,13 +168,52 @@ export const en = {
     intro:
       "Our companies work across six areas of the biology of healthy ageing. Each is pursued through peer-reviewed methods and clinical governance.",
     areas: [
-      { id: "cell", title: "Cellular health", body: "How cells maintain function, signal and respond to stress over time." },
-      { id: "telomere", title: "Telomere biology", body: "The structure and maintenance of chromosome ends as a marker of cellular ageing." },
-      { id: "mitochondria", title: "Mitochondrial function", body: "Energy metabolism and its role in tissue resilience." },
-      { id: "microbiome", title: "Microbiome", body: "The relationship between microbial communities and systemic health." },
-      { id: "cardio", title: "Cardiovascular health", body: "Early, measurable indicators of vascular and cardiac function." },
-      { id: "cognitive", title: "Cognitive health", body: "Longitudinal study of cognition, sleep and neurological markers." },
+      {
+        id: "cell",
+        title: "Cellular health",
+        body: "How cells maintain function, signal and respond to stress over time.",
+        detail: "Studied in validated laboratory models first. Human relevance is established step by step, never assumed.",
+        topics: ["Senescence", "Autophagy", "Stress response"],
+      },
+      {
+        id: "telomere",
+        title: "Telomere biology",
+        body: "The structure and maintenance of chromosome ends as a marker of cellular ageing.",
+        detail: "Focused on reliable measurement: assays that give the same answer in different laboratories.",
+        topics: ["Length measurement", "Telomerase regulation", "Assay standards"],
+      },
+      {
+        id: "mitochondria",
+        title: "Mitochondrial function",
+        body: "Energy metabolism and its role in tissue resilience.",
+        detail: "Linking cellular energy production to markers that can be followed over years.",
+        topics: ["Bioenergetics", "Mitochondrial dynamics", "Metabolic markers"],
+      },
+      {
+        id: "microbiome",
+        title: "Microbiome",
+        body: "The relationship between microbial communities and systemic health.",
+        detail: "Observational and controlled studies, with sequencing methods published alongside the results.",
+        topics: ["Gut–immune interaction", "Dietary patterns", "Sequencing methods"],
+      },
+      {
+        id: "cardio",
+        title: "Cardiovascular health",
+        body: "Early, measurable indicators of vascular and cardiac function.",
+        detail: "Combining established clinical measures with new signals, validated against each other.",
+        topics: ["Vascular markers", "Lipid metabolism", "Wearable signals"],
+      },
+      {
+        id: "cognitive",
+        title: "Cognitive health",
+        body: "Longitudinal study of cognition, sleep and neurological markers.",
+        detail: "Long horizons by design: the questions that matter here take a decade to answer well.",
+        topics: ["Sleep architecture", "Cognitive assessment", "Neurological markers"],
+      },
     ],
+    expand: "Read more",
+    collapse: "Close",
+    topicsLabel: "Topics",
     principles: {
       label: "Research principles",
       items: [
@@ -226,6 +268,12 @@ export const en = {
       { value: 50, suffix: "+", label: "Year horizon" },
     ],
     group: { label: "Part of the LegaC group", link: "legac.capital" },
+    chart: {
+      title: "Ownership by LegaC Capital AG",
+      caption: "Intended structure, 2026 to 2076. Designed to stay unchanged.",
+      years: ["2026", "2036", "2046", "2056", "2066", "2076"],
+      value: "100%",
+    },
   },
 
   insights: {
@@ -261,6 +309,9 @@ export const en = {
       success: "Thank you. The office will review your enquiry.",
       error: "Something went wrong. Please write to us by email.",
       endpoint: "https://formspree.io/f/XXXXXXXX", // PLACEHOLDER: Formspree endpoint
+      privacyNote: "Your details are used only to reply to your enquiry. See our",
+      privacyLink: "Privacy notice",
+      required: "Required",
     },
     address: ["LegaC Health Sciences AG", "Poststrasse 6", "6300 Zug", "Switzerland"], // PLACEHOLDER: confirm address
     email: "office@legac.health", // PLACEHOLDER
@@ -330,6 +381,7 @@ export const en = {
     accept: "Accept",
     decline: "Decline",
     more: "Privacy",
+    label: "Cookie preferences",
   },
 } as const;
 

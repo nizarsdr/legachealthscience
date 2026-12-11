@@ -6,6 +6,9 @@ import { Preloader } from "@/components/chrome/Preloader";
 import { SmoothScroll } from "@/components/chrome/SmoothScroll";
 import { ScrollProgress } from "@/components/chrome/ScrollProgress";
 import { Cursor } from "@/components/chrome/Cursor";
+import { MotionController } from "@/components/chrome/MotionController";
+import { LegalModals } from "@/components/chrome/LegalModals";
+import { CookieBanner } from "@/components/chrome/CookieBanner";
 import { Hero } from "@/components/sections/Hero";
 import { Approach } from "@/components/sections/Approach";
 import { Companies } from "@/components/sections/Companies";
@@ -38,6 +41,9 @@ export default async function Page({ params }: { params: Promise<{ locale: Local
         <Contact c={c} />
       </main>
       <Footer c={c} locale={locale} />
+      <LegalModals legal={c.legal} />
+      <CookieBanner c={c.cookies} />
+      <MotionController />
       <Grain />
       <Cursor />
     </>

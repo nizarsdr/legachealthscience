@@ -544,3 +544,42 @@ body {
 @keyframes map-card-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .office-panel { animation: panel-in 0.9s var(--ease-swiss) both; }
 @keyframes panel-in { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+
+/* ─── Word reveal (split by MotionController) ──────────────────────────── */
+.rv-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.rv-word { display: inline-block; will-change: transform; }
+/* key words shift weight on hover; letter-spacing compensates the wider glyphs */
+.rv-word--hover { transition: font-weight 0.8s var(--ease-swiss), letter-spacing 0.8s var(--ease-swiss); }
+@media (hover: hover) {
+  .rv-word--hover:hover { font-weight: 450; letter-spacing: -0.045em; }
+}
+
+/* ─── Timeline nodes light up as the line passes ───────────────────────── */
+[data-tl-node] { transition: background-color 0.8s var(--ease-swiss), border-color 0.8s var(--ease-swiss), transform 0.8s var(--ease-swiss); }
+[data-tl-node].is-lit { background: var(--signal); border-color: var(--signal); transform: rotate(45deg); }
+
+/* ─── Science cards ────────────────────────────────────────────────────── */
+.science-card { transition: background-color 0.8s var(--ease-swiss); }
+.science-card:hover, .science-card.is-open { background: var(--bg-alt); }
+.science-card__more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 1s var(--ease-swiss); }
+.science-card.is-open .science-card__more { grid-template-rows: 1fr; }
+.science-card__more > div { opacity: 0; transition: opacity 0.6s var(--ease-swiss); }
+.science-card.is-open .science-card__more > div { opacity: 1; transition-delay: 0.2s; }
+.science-card button:focus-visible { outline-offset: -6px; }
+
+/* ─── Legal dialog ─────────────────────────────────────────────────────── */
+.legal-dialog {
+  margin: auto;
+  width: min(760px, calc(100vw - 32px));
+  max-height: none;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--fg);
+}
+.legal-dialog[open] { animation: legal-in 0.9s var(--ease-swiss) both; }
+.legal-dialog::backdrop { background: rgb(20 28 43 / 0.72); animation: fade-in 0.6s var(--ease-swiss) both; }
+@keyframes legal-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.cookie-banner { animation: legal-in 1s var(--ease-swiss) both; }
