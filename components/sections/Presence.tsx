@@ -2,6 +2,7 @@ import type { Content } from "@/content";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { Clock } from "@/components/ui/Clock";
 import { WorldMap } from "./WorldMap";
+import { OfficeButton } from "./OfficeButton";
 
 /**
  * 05 Global presence: interactive dot-matrix map (WorldMap) and the office
@@ -41,7 +42,7 @@ export function Presence({ c }: { c: Content }) {
               <tr key={o.id} className="border-b border-[var(--rule)]">
                 <td className="py-4 t-mono muted">{String(i + 1).padStart(2, "0")}</td>
                 <td className="py-4 text-[17px]">
-                  {o.city}
+                  <OfficeButton id={o.id} label={o.city} hint={p.map.open} />
                   {i === 0 && <span className="ml-3 inline-block h-[6px] w-[6px] rounded-full bg-[var(--signal)] align-middle" aria-hidden />}
                 </td>
                 <td className="py-4 t-body hidden md:table-cell">{o.country}</td>

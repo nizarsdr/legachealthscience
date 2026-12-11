@@ -21,7 +21,7 @@ export function Logo({ descriptor = "Health Sciences", compact = false, classNam
           style={{ fontSize: compact ? 19 : 22, letterSpacing: "-0.035em" }}
         >
           LegaC
-        </span>
+        </span>{" "}
         <span className="t-label mt-[5px]" style={{ fontSize: 8.5, letterSpacing: "0.22em" }}>
           {descriptor}
         </span>

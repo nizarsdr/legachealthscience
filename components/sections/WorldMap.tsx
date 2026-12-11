@@ -161,6 +161,18 @@ export function WorldMap({ c }: { c: Content }) {
     if (id) pinRefs.current[offices.findIndex((o) => o.id === id)]?.focus();
   };
 
+  // the office table (and anything else) can open an office via an event
+  useEffect(() => {
+    const onOffice = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      wrap.current?.scrollIntoView({ block: "center", behavior: prefersReducedMotion() ? "auto" : "smooth" });
+      openOffice(id);
+    };
+    addEventListener("lhs:office", onOffice);
+    return () => removeEventListener("lhs:office", onOffice);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && closePanel();

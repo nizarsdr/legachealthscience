@@ -483,7 +483,7 @@ body {
 }
 /* precise pointers: small hit areas so clustered European offices stay separable */
 @media (pointer: fine) {
-  .map-pin { width: 18px; height: 18px; }
+  .map-pin { width: 24px; height: 24px; } /* WCAG 2.2 target size; the office table offers equivalent controls */
 }
 .map-pin--hq { z-index: 2; }
 .map-pin.is-active { z-index: 3; }
@@ -496,7 +496,7 @@ body {
 }
 .map-pin--hq /* precise pointers: small hit areas so clustered European offices stay separable */
 @media (pointer: fine) {
-  .map-pin { width: 18px; height: 18px; }
+  .map-pin { width: 24px; height: 24px; } /* WCAG 2.2 target size; the office table offers equivalent controls */
 }
 .map-pin--hq { z-index: 2; }
 .map-pin.is-active { z-index: 3; }
@@ -521,7 +521,7 @@ body {
 .map-pin:focus-visible .map-pin__dot,
 .map-pin.is-active /* precise pointers: small hit areas so clustered European offices stay separable */
 @media (pointer: fine) {
-  .map-pin { width: 18px; height: 18px; }
+  .map-pin { width: 24px; height: 24px; } /* WCAG 2.2 target size; the office table offers equivalent controls */
 }
 .map-pin--hq { z-index: 2; }
 .map-pin.is-active { z-index: 3; }

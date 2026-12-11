@@ -59,5 +59,23 @@ Signal is not a text colour on white (contrast ~2:1). Use `--signal-ink` for tex
 No stock photos, no people-in-lab-coats, no emoji. Abstract scientific forms rendered in code
 (helix, cells, lattices, traces), fine line illustration, monochrome grain.
 
+## Motion architecture
+- `lib/motion.ts`: GSAP setup, the `swiss` ease, `prefersReducedMotion()`, and the
+  `lhs:ready` event fired when the preloader opens (`onReady`).
+- `components/chrome/MotionController.tsx`: all section scroll motion via data attributes:
+  `data-reveal` (+ `data-reveal-hover`), `data-fade`, `data-count-to`, `data-draw`/`data-draw-group`,
+  `data-draw-path`, `data-timeline`, `data-bg-shift`, `data-magnetic`. Prefer these over new motion code.
+- Hidden initial states are set in JS, never CSS (except the hero entrance, guarded by `.js:not(.rm)`
+  plus a 5s failsafe), so content is visible without JS and under reduced motion.
+- WebGL (`components/gl/helix.ts`) is imported lazily after first paint and renders only while visible.
+- The world map is canvas 2D with real `<button>` pins; keep pins accessible and the office table
+  buttons as their equivalent controls (clustered European pins overlap by geography).
+
+## Quality bar (measured on the production build)
+Lighthouse: desktop 100/97/100/100, mobile 92/97/100/100 (perf/a11y/best/SEO).
+The a11y 97 is target-size on the clustered Zug/Monaco/Munich pins (covered by the office table).
+axe (WCAG 2.2 AA): no other violations in light or dark.
+
 ## Workflow
 Review at 1440px and 390px in both themes before each commit.
+Run `npm run build` and check reduced motion (`prefers-reduced-motion: reduce`) after motion changes.

@@ -85,7 +85,7 @@ export function Nav({ c, locale }: { c: Content; locale: Locale }) {
         style={{ height: "var(--nav-h)" }}
       >
         <div className="wrap flex h-full items-center justify-between">
-          <a href="#top" aria-label="LegaC Health Sciences, back to top" className={open ? "text-white relative z-[60]" : ""}>
+          <a href="#top" aria-label={`LegaC ${c.brand.descriptor}, back to top`} className={open ? "text-white relative z-[60]" : ""}>
             <Logo descriptor={c.brand.descriptor} compact />
           </a>
 
@@ -110,7 +110,6 @@ export function Nav({ c, locale }: { c: Content; locale: Locale }) {
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label={c.nav.theme.label}
               className="t-mono flex items-center gap-2 muted hover:text-[var(--fg)] transition-colors"
             >
               <span
@@ -119,6 +118,7 @@ export function Nav({ c, locale }: { c: Content; locale: Locale }) {
                 aria-hidden
               />
               {theme === "dark" ? c.nav.theme.dark : c.nav.theme.light}
+              <span className="sr-only">: {c.nav.theme.label}</span>
             </button>
           </nav>
 
@@ -181,6 +181,7 @@ export function Nav({ c, locale }: { c: Content; locale: Locale }) {
           <LangSwitch c={c} locale={locale} tabbable={open} />
           <button type="button" onClick={toggleTheme} tabIndex={open ? 0 : -1} className="t-mono muted">
             {theme === "dark" ? c.nav.theme.dark : c.nav.theme.light}
+            <span className="sr-only">: {c.nav.theme.label}</span>
           </button>
         </div>
       </div>
