@@ -187,6 +187,14 @@ export const en = {
     label: "Global presence",
     title: "Swiss at the centre. Present where the work is.",
     localTime: "Local time",
+    map: {
+      label: "Interactive map of group offices. Use the arrow keys to move between offices and Enter to open one.",
+      companies: "Portfolio companies",
+      none: "Group office. No portfolio company is headquartered here yet.",
+      open: "Open office",
+      close: "Close",
+      hq: "Headquarters",
+    },
     offices: [
       // PLACEHOLDER: confirm offices; "hub" = planned / placeholder
       { id: "zug", city: "Zug", country: "Switzerland", role: "Headquarters", tz: "Europe/Zurich", lat: 47.1662, lon: 8.5155 },
