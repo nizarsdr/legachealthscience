@@ -62,7 +62,7 @@ export function LegalModals({ legal }: { legal: Content["legal"] }) {
               {page.title}
             </h2>
             <button type="button" data-close onClick={close} className="link-wipe t-label">
-              {legal.close} ✕
+              {legal.close}
             </button>
           </header>
           <div className="overflow-y-auto px-6 py-8 md:px-10 md:py-10" data-lenis-prevent>

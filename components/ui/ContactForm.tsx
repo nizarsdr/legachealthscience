@@ -67,7 +67,7 @@ export function ContactForm({ f }: { f: F }) {
       <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       <div className="flex flex-col gap-4 pt-8 sm:flex-row sm:items-center sm:justify-between">
         <button type="submit" className="btn" data-magnetic disabled={state === "sending"}>
-          {state === "sending" ? f.sending : f.submit} <span aria-hidden>→</span>
+          {state === "sending" ? f.sending : f.submit}
         </button>
         <p className="t-mono muted" role="status" aria-live="polite">
           {state === "ok" ? f.success : state === "error" ? f.error : ""}

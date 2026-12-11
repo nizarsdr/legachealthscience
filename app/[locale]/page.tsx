@@ -4,8 +4,6 @@ import { Footer } from "@/components/chrome/Footer";
 import { Grain } from "@/components/chrome/Grain";
 import { Preloader } from "@/components/chrome/Preloader";
 import { SmoothScroll } from "@/components/chrome/SmoothScroll";
-import { ScrollProgress } from "@/components/chrome/ScrollProgress";
-import { Cursor } from "@/components/chrome/Cursor";
 import { MotionController } from "@/components/chrome/MotionController";
 import { LegalModals } from "@/components/chrome/LegalModals";
 import { CookieBanner } from "@/components/chrome/CookieBanner";
@@ -27,8 +25,7 @@ export default async function Page({ params }: { params: Promise<{ locale: Local
         {c.nav.skip}
       </a>
       <SmoothScroll />
-      <Preloader label={`LegaC ${c.brand.descriptor} · ${c.brand.hqCoords}`} />
-      <ScrollProgress />
+      <Preloader />
       <Nav c={c} locale={locale} />
       <main id="main">
         <Hero c={c} />
@@ -45,7 +42,6 @@ export default async function Page({ params }: { params: Promise<{ locale: Local
       <CookieBanner c={c.cookies} />
       <MotionController />
       <Grain />
-      <Cursor />
     </>
   );
 }

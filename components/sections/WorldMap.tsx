@@ -252,7 +252,7 @@ export function WorldMap({ c }: { c: Content }) {
                 onKeyDown={(e) => onPinKey(e, o.id)}
                 onClick={() => openOffice(o.id)}
               >
-                <span className="map-pin__pulse" aria-hidden />
+                {hq && <span className="map-pin__pulse" aria-hidden />}
                 <span className="map-pin__dot" aria-hidden />
               </button>
             );
@@ -267,19 +267,15 @@ export function WorldMap({ c }: { c: Content }) {
             style={{ top: CARD_TOP, width: CARD_W, [cardRight ? "right" : "left"]: 0 }}
             aria-hidden
           >
-            <div className="flex items-baseline justify-between t-mono muted">
-              <span>{String(offices.indexOf(activeOffice) + 1).padStart(2, "0")}</span>
-              <Clock tz={activeOffice.tz} />
-            </div>
-            <p className="t-h3 mt-3">{activeOffice.city}</p>
-            <p className="t-label muted mt-1">{activeOffice.role} · {activeOffice.country}</p>
-            <ul className="mt-4 border-t border-[var(--rule)] pt-3 space-y-1">
+            <p className="t-h3">{activeOffice.city}</p>
+            <p className="t-label muted mt-1">{activeOffice.role}</p>
+            <ul className="mt-4 space-y-1">
               {(byOffice[activeOffice.id] ?? []).map((co) => (
                 <li key={co.id} className="text-[14px]">{co.name}</li>
               ))}
               {!byOffice[activeOffice.id] && <li className="t-body text-[13px]">{m.none}</li>}
             </ul>
-            <p className="t-mono mt-4" style={{ color: "var(--signal)" }}>{m.open} →</p>
+            <p className="t-label mt-4" style={{ color: "var(--signal)" }}>{m.open}</p>
           </div>
         )}
       </div>
@@ -294,7 +290,7 @@ export function WorldMap({ c }: { c: Content }) {
           className="office-panel relative mt-6 flex w-full flex-col border-t border-[var(--rule)] bg-[var(--bg)] pt-6 md:absolute md:inset-y-0 md:right-0 md:z-10 md:mt-0 md:w-[420px] md:border-l md:border-t-0 md:p-8"
         >
           {/* office tabs: every office reachable even where pins cluster */}
-          <ul className="mb-6 flex flex-wrap gap-x-4 gap-y-2 border-b border-[var(--rule)] pb-4 t-mono" aria-label="Offices">
+          <ul className="mb-8 flex flex-wrap gap-x-4 gap-y-2 t-label" aria-label="Offices">
             {offices.map((o) => (
               <li key={o.id}>
                 <button
@@ -309,28 +305,21 @@ export function WorldMap({ c }: { c: Content }) {
               </li>
             ))}
           </ul>
-          <div className="flex items-center justify-between">
-            <span className="t-mono muted">
-              {String(offices.indexOf(openOfficeData) + 1).padStart(2, "0")} · <Clock tz={openOfficeData.tz} />
-            </span>
+          <div className="flex items-baseline justify-between gap-4">
+            <h3 id="office-panel-title" className="t-h2">{openOfficeData.city}</h3>
             <button id="office-panel-close" type="button" onClick={closePanel} className="link-wipe t-label">
-              {m.close} ✕
+              {m.close}
             </button>
           </div>
-          <h3 id="office-panel-title" className="t-h2 mt-6">{openOfficeData.city}</h3>
           <p className="t-label muted mt-2">{openOfficeData.role} · {openOfficeData.country}</p>
-          <p className="t-mono muted mt-1">
-            {Math.abs(openOfficeData.lat).toFixed(4)}°{openOfficeData.lat >= 0 ? "N" : "S"} · {Math.abs(openOfficeData.lon).toFixed(4)}°{openOfficeData.lon >= 0 ? "E" : "W"}
-          </p>
-          <p className="t-label mt-10 border-b border-[var(--rule)] pb-3">{m.companies}</p>
+          <p className="t-label muted mt-10">{m.companies}</p>
           <ul className="flex-1 overflow-auto">
             {(byOffice[openOfficeData.id] ?? []).map((co) => (
-              <li key={co.id} className="border-b border-[var(--rule)] py-4">
+              <li key={co.id} className="py-4">
                 <p className="text-[17px]">{co.name}</p>
-                <p className="t-mono muted mt-1">{co.sector} · {co.jurisdiction}</p>
                 <p className="t-body mt-2">{co.description}</p>
-                <a href={co.url} className="link-wipe t-label mt-3 inline-flex gap-2">
-                  {c.companies.visit} <span aria-hidden>→</span>
+                <a href={co.url} className="link-wipe t-label mt-3 inline-flex">
+                  {c.companies.visit}
                 </a>
               </li>
             ))}

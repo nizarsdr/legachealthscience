@@ -31,7 +31,7 @@ export default async function OG({ params }: { params: Promise<{ locale: string 
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, opacity: 0.7, borderTop: "1px solid rgba(157,180,207,0.35)", paddingTop: 22 }}>
           <span>{c.hero.headline.join(" ")}</span>
-          <span>Zug · {c.brand.hqCoords}</span>
+          <span>Zug, Switzerland</span>
         </div>
       </div>
     ),

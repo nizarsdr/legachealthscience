@@ -52,33 +52,28 @@ export const en = {
   ],
 
   hero: {
-    index: "01",
     label: "Health science & longevity group",
     headline: ["Longer lives,", "built with patience."],
     descriptor:
       "A Swiss holding group that builds, owns and stewards companies in health science and longevity, measured in decades rather than quarters.",
-    meta: ["Swiss Holding", "Est. 2026", "Zug"], // PLACEHOLDER: year
+    meta: "Swiss holding · Zug",
     scroll: "Scroll",
   },
 
   approach: {
-    index: "02",
     label: "Approach",
     manifesto:
       "We build companies the way good science is done: slowly, carefully, and with the patience to be proven right by evidence rather than by narrative.",
     principles: [
       {
-        n: "2.1",
         title: "Evidence before narrative",
         body: "We back what can be measured, reviewed and repeated. Claims follow data, never the other way round.",
       },
       {
-        n: "2.2",
         title: "Capital with patience",
         body: "Family capital with no exit clock. Our companies can take the time that rigorous work requires.",
       },
       {
-        n: "2.3",
         title: "Independence by design",
         body: "No outside shareholders, no fund structure. Decisions are made on merit, by the people accountable for them.",
       },
@@ -92,24 +87,11 @@ export const en = {
       "Nutrition Science",
       "Digital Health",
     ],
-    timeline: {
-      label: "Horizon",
-      note: "Indicative milestones. Placeholder content.", // PLACEHOLDER
-      items: [
-        { year: "2026", title: "Group established", body: "LegaC Health Sciences founded in Zug as the health arm of the LegaC family." },
-        { year: "2027", title: "First operating companies", body: "Initial portfolio companies onboarded under common governance." },
-        { year: "2029", title: "Research partnerships", body: "Long-term collaborations with academic and clinical institutions." },
-        { year: "2035", title: "Multi-jurisdiction platform", body: "Companies operating across Switzerland, Monaco, the UAE and beyond." },
-        { year: "2050+", title: "Generational stewardship", body: "Ownership designed to outlast any single cycle, team or founder." },
-      ],
-    },
   },
 
   companies: {
-    index: "03",
     label: "Companies",
     title: "A group of focused companies, each with its own mandate.",
-    note: "Placeholder companies. Names, sectors and descriptions to be replaced.", // PLACEHOLDER
     visit: "Visit company",
     items: [
       // PLACEHOLDER: all five companies
@@ -162,58 +144,18 @@ export const en = {
   },
 
   science: {
-    index: "04",
     label: "Science",
     title: "Research focus areas",
     intro:
       "Our companies work across six areas of the biology of healthy ageing. Each is pursued through peer-reviewed methods and clinical governance.",
     areas: [
-      {
-        id: "cell",
-        title: "Cellular health",
-        body: "How cells maintain function, signal and respond to stress over time.",
-        detail: "Studied in validated laboratory models first. Human relevance is established step by step, never assumed.",
-        topics: ["Senescence", "Autophagy", "Stress response"],
-      },
-      {
-        id: "telomere",
-        title: "Telomere biology",
-        body: "The structure and maintenance of chromosome ends as a marker of cellular ageing.",
-        detail: "Focused on reliable measurement: assays that give the same answer in different laboratories.",
-        topics: ["Length measurement", "Telomerase regulation", "Assay standards"],
-      },
-      {
-        id: "mitochondria",
-        title: "Mitochondrial function",
-        body: "Energy metabolism and its role in tissue resilience.",
-        detail: "Linking cellular energy production to markers that can be followed over years.",
-        topics: ["Bioenergetics", "Mitochondrial dynamics", "Metabolic markers"],
-      },
-      {
-        id: "microbiome",
-        title: "Microbiome",
-        body: "The relationship between microbial communities and systemic health.",
-        detail: "Observational and controlled studies, with sequencing methods published alongside the results.",
-        topics: ["Gut–immune interaction", "Dietary patterns", "Sequencing methods"],
-      },
-      {
-        id: "cardio",
-        title: "Cardiovascular health",
-        body: "Early, measurable indicators of vascular and cardiac function.",
-        detail: "Combining established clinical measures with new signals, validated against each other.",
-        topics: ["Vascular markers", "Lipid metabolism", "Wearable signals"],
-      },
-      {
-        id: "cognitive",
-        title: "Cognitive health",
-        body: "Longitudinal study of cognition, sleep and neurological markers.",
-        detail: "Long horizons by design: the questions that matter here take a decade to answer well.",
-        topics: ["Sleep architecture", "Cognitive assessment", "Neurological markers"],
-      },
+      { id: "cell", title: "Cellular health", body: "How cells maintain function, signal and respond to stress over time." },
+      { id: "telomere", title: "Telomere biology", body: "The structure and maintenance of chromosome ends as a marker of cellular ageing." },
+      { id: "mitochondria", title: "Mitochondrial function", body: "Energy metabolism and its role in tissue resilience." },
+      { id: "microbiome", title: "Microbiome", body: "The relationship between microbial communities and systemic health." },
+      { id: "cardio", title: "Cardiovascular health", body: "Early, measurable indicators of vascular and cardiac function." },
+      { id: "cognitive", title: "Cognitive health", body: "Longitudinal study of cognition, sleep and neurological markers." },
     ],
-    expand: "Read more",
-    collapse: "Close",
-    topicsLabel: "Topics",
     principles: {
       label: "Research principles",
       items: [
@@ -225,7 +167,6 @@ export const en = {
   },
 
   presence: {
-    index: "05",
     label: "Global presence",
     title: "Swiss at the centre. Present where the work is.",
     localTime: "Local time",
@@ -248,7 +189,6 @@ export const en = {
   },
 
   ownership: {
-    index: "06",
     label: "Ownership & governance",
     headline: ["One family.", "One standard.", "Built for generations."],
     body: [
@@ -261,37 +201,22 @@ export const en = {
       holding: { name: "LegaC Health Sciences", role: "Health science & longevity holding" },
       companiesLabel: "Portfolio companies",
     },
-    figures: [
-      { value: 5, suffix: "", label: "Portfolio companies" }, // PLACEHOLDER
-      { value: 4, suffix: "", label: "Jurisdictions" }, // PLACEHOLDER
-      { value: 0, suffix: "", label: "Outside shareholders" },
-      { value: 50, suffix: "+", label: "Year horizon" },
-    ],
     group: { label: "Part of the LegaC group", link: "legac.capital" },
-    chart: {
-      title: "Ownership by LegaC Capital AG",
-      caption: "Intended structure, 2026 to 2076. Designed to stay unchanged.",
-      years: ["2026", "2036", "2046", "2056", "2066", "2076"],
-      value: "100%",
-    },
   },
 
   insights: {
-    index: "07",
     label: "Insights",
     title: "Notes from the group",
-    readTime: "min read",
     items: [
       // PLACEHOLDER: articles
-      { category: "Perspective", date: "2026-11-18", read: 6, title: "Why patient capital suits the science of ageing" },
-      { category: "Research", date: "2026-10-02", read: 9, title: "Biomarkers, and the discipline of measuring slowly" },
-      { category: "Governance", date: "2026-08-21", read: 5, title: "Clinical governance across four jurisdictions" },
-      { category: "Group", date: "2026-06-30", read: 4, title: "Establishing LegaC Health Sciences in Zug" },
+      { category: "Perspective", date: "2026-11-18", title: "Why patient capital suits the science of ageing" },
+      { category: "Research", date: "2026-10-02", title: "Biomarkers, and the discipline of measuring slowly" },
+      { category: "Governance", date: "2026-08-21", title: "Clinical governance across four jurisdictions" },
+      { category: "Group", date: "2026-06-30", title: "Establishing LegaC Health Sciences in Zug" },
     ],
   },
 
   contact: {
-    index: "08",
     label: "Contact",
     headline: "Start a conversation",
     intro:

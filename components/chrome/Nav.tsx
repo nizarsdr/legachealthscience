@@ -159,7 +159,7 @@ export function Nav({ c, locale }: { c: Content; locale: Locale }) {
         <nav aria-label="Mobile" className="wrap flex flex-1 flex-col justify-center pt-[var(--nav-h)]">
           <ol>
             {c.nav.items.map((item, i) => (
-              <li key={item.id} className="border-b border-[var(--rule)] overflow-hidden">
+              <li key={item.id} className="overflow-hidden">
                 <a
                   href={`#${item.id}`}
                   onClick={() => setOpen(false)}
@@ -170,14 +170,13 @@ export function Nav({ c, locale }: { c: Content; locale: Locale }) {
                     transition: `transform 1s var(--ease-swiss) ${open ? 0.25 + i * 0.06 : 0}s`,
                   }}
                 >
-                  <span className="t-mono muted w-6">{String(i + 1).padStart(2, "0")}</span>
                   <span className="t-h2">{item.label}</span>
                 </a>
               </li>
             ))}
           </ol>
         </nav>
-        <div className="wrap flex items-center justify-between py-6 border-t border-[var(--rule)]">
+        <div className="wrap flex items-center justify-between py-6">
           <LangSwitch c={c} locale={locale} tabbable={open} />
           <button type="button" onClick={toggleTheme} tabIndex={open ? 0 : -1} className="t-mono muted">
             {theme === "dark" ? c.nav.theme.dark : c.nav.theme.light}

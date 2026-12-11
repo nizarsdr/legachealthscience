@@ -11,14 +11,10 @@ import { setupGsap, ScrollTrigger, prefersReducedMotion, onReady } from "@/lib/m
  *   data-reveal-hover      …and words shift weight on hover
  *   data-fade              fade + 16px rise on enter (batched)
  *   data-magnetic          element drifts toward the pointer (fine pointers)
- *   data-count-to="n"      tabular count-up on enter
- *   data-draw="x|y"        hairline scales in along x or y (inside data-draw-group)
- *   data-draw-path         SVG paths stroke-draw on enter
- *   data-timeline          line scrubs with scroll, [data-tl-node] light up
  *   data-bg-shift          section background crossfades from the previous
  *                          section's colour into its own as it enters
  *
- * Reduced motion: nothing is hidden, nothing moves; counters show final values.
+ * Reduced motion: nothing is hidden, nothing moves.
  * Initial hidden states are applied here (never in CSS), so content is always
  * visible without JavaScript.
  */
@@ -56,77 +52,6 @@ export function MotionController() {
         start: "top 90%",
         once: true,
         onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, duration: 1.1, stagger: 0.08 }),
-      });
-
-      // ── Counters ──────────────────────────────────────────────────────
-      document.querySelectorAll<HTMLElement>("[data-count-to]").forEach((el) => {
-        const to = Number(el.dataset.countTo);
-        const suffix = el.dataset.suffix ?? "";
-        const o = { v: 0 };
-        el.textContent = `0${suffix}`;
-        gsap.to(o, {
-          v: to,
-          duration: 1.4,
-          ease: "power2.out",
-          scrollTrigger: { trigger: el, start: "top 88%", once: true },
-          onUpdate: () => (el.textContent = `${Math.round(o.v)}${suffix}`),
-        });
-      });
-
-      // ── Structure diagram: hairlines draw, nodes appear in sequence ────
-      document.querySelectorAll<HTMLElement>("[data-draw-group]").forEach((group) => {
-        const steps = group.querySelectorAll<HTMLElement>("[data-draw], [data-draw-node]");
-        steps.forEach((s) => {
-          if (s.dataset.draw === "x") gsap.set(s, { scaleX: 0, transformOrigin: "center" });
-          else if (s.dataset.draw === "y") gsap.set(s, { scaleY: 0, transformOrigin: "top" });
-          else gsap.set(s, { opacity: 0, y: 10 });
-        });
-        const tl = gsap.timeline({ scrollTrigger: { trigger: group, start: "top 72%", once: true } });
-        steps.forEach((s) => {
-          const order = Number(s.dataset.step ?? 0) * 0.32;
-          if (s.dataset.draw === "x") tl.to(s, { scaleX: 1, duration: 1 }, order);
-          else if (s.dataset.draw === "y") tl.to(s, { scaleY: 1, duration: 0.8 }, order);
-          else tl.to(s, { opacity: 1, y: 0, duration: 0.9 }, order);
-        });
-      });
-
-      // ── SVG stroke drawing (charts, glyphs) ───────────────────────────
-      document.querySelectorAll<SVGSVGElement>("[data-draw-path]").forEach((svg) => {
-        const shapes = svg.querySelectorAll<SVGGeometryElement>("path, circle, ellipse, rect, polyline, line, polygon");
-        shapes.forEach((s) => {
-          if (s.getAttribute("fill") && s.getAttribute("fill") !== "none") return;
-          s.setAttribute("pathLength", "1");
-          s.style.strokeDasharray = "1";
-          s.style.strokeDashoffset = "1";
-        });
-        gsap.to(shapes, {
-          strokeDashoffset: 0,
-          duration: 1.4,
-          stagger: 0.06,
-          ease: "power2.inOut",
-          scrollTrigger: { trigger: svg, start: "top 85%", once: true },
-        });
-      });
-
-      // ── Timeline: line scrubs, nodes light as it passes ───────────────
-      document.querySelectorAll<HTMLElement>("[data-timeline]").forEach((tlEl) => {
-        const line = tlEl.querySelector<HTMLElement>("[data-tl-line]");
-        const nodes = [...tlEl.querySelectorAll<HTMLElement>("[data-tl-node]")];
-        if (!line) return;
-        const vertical = () => getComputedStyle(line).width === "1px";
-        gsap.set(line, { transformOrigin: "left top" });
-        ScrollTrigger.create({
-          trigger: tlEl,
-          start: "top 78%",
-          end: () => (vertical() ? "bottom 60%" : "top 30%"),
-          scrub: 0.5,
-          invalidateOnRefresh: true,
-          onUpdate: (st) => {
-            const p = st.progress;
-            gsap.set(line, vertical() ? { scaleY: p, scaleX: 1 } : { scaleX: p, scaleY: 1 });
-            nodes.forEach((n, i) => n.classList.toggle("is-lit", p >= i / Math.max(1, nodes.length - 1) - 0.001 && p > 0.02));
-          },
-        });
       });
 
       // ── Background crossfade into navy sections ───────────────────────

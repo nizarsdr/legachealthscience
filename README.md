@@ -35,11 +35,11 @@ app/
   globals.css                tokens, grid, type scale, components
 components/
   brand/      Mark (compass + helix), Logo
-  chrome/     Nav, Footer, Preloader, SmoothScroll, ScrollProgress, Cursor, Grain,
+  chrome/     Nav, Footer, Preloader, SmoothScroll, Grain,
               MotionController, LegalModals, CookieBanner
-  sections/   Hero(+Motion), Approach, Companies(+Track), Science(+Grid),
+  sections/   Hero(+Motion), Approach, Companies(+Track), Science,
               Presence(+WorldMap, OfficeButton), Ownership, Insights, Contact
-  ui/         SectionHead, Clock, ContactForm, HelixStatic, ScienceGlyph
+  ui/         SectionHead, Clock, ContactForm, HelixStatic
   gl/         helix.ts (WebGL particle field, lazy)
 content/      en.ts (all copy), index.ts (locales)
 lib/          motion.ts, land-dots.json (map mask; regenerate with scripts/build-land-dots.mjs)
@@ -51,13 +51,11 @@ public/brand  logo SVGs (navy, white)
 | Item | Where |
 |---|---|
 | Descriptor ("Health Sciences") and legal name | `content/en.ts` → `brand` |
-| Year established | `brand.established`, `hero.meta` |
+| Year established | `brand.established` |
 | Logo / compass mark (drawn from scratch; swap in master artwork) | `components/brand/Mark.tsx`, `public/brand/*.svg`, `public/favicon.svg` |
 | Licensed font (Neue Haas Grotesk; Inter Tight is the fallback in use) | add `@font-face` in `app/globals.css`; the stack already lists it first |
 | Company names, sectors, jurisdictions, descriptions, URLs | `companies.items` |
 | Offices and roles (Munich, Singapore are placeholders) | `presence.offices` |
-| Timeline milestones | `approach.timeline` |
-| Figures (companies, jurisdictions) | `ownership.figures` |
 | Insights articles and links | `insights.items` |
 | Registered address, UID, representative, email | `contact`, `legal.imprint` |
 | Formspree endpoint | `contact.form.endpoint` (the form shows an error until set) |
