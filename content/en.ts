@@ -35,6 +35,7 @@ export const en = {
       { id: "approach", label: "Approach" },
       { id: "companies", label: "Companies" },
       { id: "science", label: "Science" },
+      { id: "presence", label: "Presence" },
       { id: "ownership", label: "Ownership" },
       { id: "insights", label: "Insights" },
       { id: "contact", label: "Contact" },
@@ -56,14 +57,14 @@ export const en = {
     headline: ["Longer lives,", "built with patience."],
     descriptor:
       "A Swiss holding group that builds, owns and stewards companies in health science and longevity, measured in decades rather than quarters.",
-    meta: "Swiss holding · Zug",
-    scroll: "Scroll",
+    cta: { primary: "Our companies", secondary: "Contact the office" },
   },
 
   approach: {
     label: "Approach",
-    manifesto:
-      "We build companies the way good science is done: slowly, carefully, and with the patience to be proven right by evidence rather than by narrative.",
+    title: "We build companies the way good science is done.",
+    intro:
+      "Slowly, carefully, and with the patience to be proven right by evidence rather than by narrative. Three principles guide every decision.",
     principles: [
       {
         title: "Evidence before narrative",
@@ -78,20 +79,13 @@ export const en = {
         body: "No outside shareholders, no fund structure. Decisions are made on merit, by the people accountable for them.",
       },
     ],
-    marquee: [
-      "Longevity",
-      "Diagnostics",
-      "Regenerative Medicine",
-      "Preventive Care",
-      "Clinical Research",
-      "Nutrition Science",
-      "Digital Health",
-    ],
   },
 
   companies: {
     label: "Companies",
     title: "A group of focused companies, each with its own mandate.",
+    intro:
+      "Each company is run by its own team, with a clear purpose and the backing of a long-term owner. Together they cover prevention, diagnostics, research, nutrition and data.",
     visit: "Visit company",
     items: [
       // PLACEHOLDER: all five companies
@@ -145,9 +139,10 @@ export const en = {
 
   science: {
     label: "Science",
-    title: "Research focus areas",
+    title: "The science our companies work on.",
     intro:
-      "Our companies work across six areas of the biology of healthy ageing. Each is pursued through peer-reviewed methods and clinical governance.",
+      "Six areas of the biology of healthy ageing, each pursued through peer-reviewed methods and clinical governance.",
+    areasLabel: "Focus areas",
     areas: [
       { id: "cell", title: "Cellular health", body: "How cells maintain function, signal and respond to stress over time." },
       { id: "telomere", title: "Telomere biology", body: "The structure and maintenance of chromosome ends as a marker of cellular ageing." },
@@ -169,6 +164,8 @@ export const en = {
   presence: {
     label: "Global presence",
     title: "Swiss at the centre. Present where the work is.",
+    intro: "Headquartered in Zug, with offices close to our companies, partners and research institutions.",
+    officesLabel: "Offices",
     localTime: "Local time",
     map: {
       label: "Interactive map of group offices. Use the arrow keys to move between offices and Enter to open one.",
@@ -199,7 +196,10 @@ export const en = {
     structure: {
       parent: { name: "LegaC Capital AG", role: "Single family office · Zug" },
       holding: { name: "LegaC Health Sciences", role: "Health science & longevity holding" },
-      companiesLabel: "Portfolio companies",
+      label: "Group structure",
+      owner: "Owner",
+      holdingLabel: "Holding",
+      companiesLabel: "Companies",
     },
     group: { label: "Part of the LegaC group", link: "legac.capital" },
   },
@@ -207,6 +207,7 @@ export const en = {
   insights: {
     label: "Insights",
     title: "Notes from the group",
+    intro: "Occasional writing on science, governance and long-term ownership.",
     items: [
       // PLACEHOLDER: articles
       { category: "Perspective", date: "2026-11-18", title: "Why patient capital suits the science of ageing" },

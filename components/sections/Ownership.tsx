@@ -1,71 +1,57 @@
 import type { Content } from "@/content";
-import { SectionHead } from "@/components/ui/SectionHead";
+import { SectionIntro, Block, Rows } from "@/components/ui/Section";
 
 /**
- * Ownership & governance: the single-family-office link. Always navy.
- * The group structure reads as three plain columns: owner, holding, companies.
+ * Ownership & governance: who stands behind the group. Always navy.
+ * The structure reads top-down as three rows: owner, holding, companies.
  */
 export function Ownership({ c }: { c: Content }) {
   const o = c.ownership;
   const st = o.structure;
+  const name = (n: string) => <p className="text-[18px] leading-snug tracking-[-0.01em] text-[var(--fg)]">{n}</p>;
   return (
     <section id="ownership" aria-labelledby="ownership-title" className="section theme-navy" style={{ background: "var(--bg)" }}>
       <div className="wrap">
-        <SectionHead label={o.label} />
-
-        <div className="grid12 mt-16 md:mt-24 gap-y-12">
-          <h2 id="ownership-title" data-reveal data-reveal-hover className="t-h1 col-span-12 lg:col-start-2 lg:col-span-7">
-            {o.headline.map((l) => (
-              <span key={l} className="block">
-                {l}
-              </span>
-            ))}
-          </h2>
-          <div data-fade className="col-span-12 md:col-span-8 lg:col-span-3 lg:col-start-10 self-end space-y-4">
-            {o.body.map((p) => (
-              <p key={p} className="t-body">
-                {p}
-              </p>
-            ))}
-            <p className="text-[15px] pt-2">{o.statement}</p>
+        <SectionIntro
+          id="ownership-title"
+          label={o.label}
+          title={o.headline.map((l) => (
+            <span key={l} className="block">
+              {l}
+            </span>
+          ))}
+          intro={o.body.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        />
+        <Block label={st.label}>
+          <Rows
+            titleSpan={3}
+            items={[
+              { key: "owner", title: <span className="t-label muted">{st.owner}</span>, body: <>{name(st.parent.name)}<p className="mt-1">{st.parent.role}</p></> },
+              { key: "holding", title: <span className="t-label muted">{st.holdingLabel}</span>, body: <>{name(st.holding.name)}<p className="mt-1">{st.holding.role}</p></> },
+              {
+                key: "companies",
+                title: <span className="t-label muted">{st.companiesLabel}</span>,
+                body: (
+                  <ul className="space-y-1">
+                    {c.companies.items.map((co) => (
+                      <li key={co.id}>{name(co.name)}</li>
+                    ))}
+                  </ul>
+                ),
+              },
+            ]}
+          />
+        </Block>
+        <Block>
+          <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+            <p data-fade className="t-h3 max-w-[30ch]">{o.statement}</p>
+            <a href={c.brand.parentUrl} rel="noopener" className="btn self-start md:self-auto shrink-0" data-magnetic>
+              {o.group.label}: {o.group.link}
+            </a>
           </div>
-        </div>
-
-        <dl data-fade className="grid12 mt-24 md:mt-36 gap-y-10" aria-label="Group structure">
-          <div className="col-span-12 md:col-span-4 lg:col-start-2 lg:col-span-3">
-            <dt className="t-label muted">Owner</dt>
-            <dd className="mt-3">
-              <p className="t-h3">{st.parent.name}</p>
-              <p className="t-body mt-1">{st.parent.role}</p>
-            </dd>
-          </div>
-          <div className="col-span-12 md:col-span-4 lg:col-span-3">
-            <dt className="t-label muted">Holding</dt>
-            <dd className="mt-3">
-              <p className="t-h3">{st.holding.name}</p>
-              <p className="t-body mt-1">{st.holding.role}</p>
-            </dd>
-          </div>
-          <div className="col-span-12 md:col-span-4 lg:col-span-4">
-            <dt className="t-label muted">{st.companiesLabel}</dt>
-            <dd className="mt-3">
-              <ul className="space-y-1">
-                {c.companies.items.map((co) => (
-                  <li key={co.id} className="text-[17px]">
-                    {co.name}
-                  </li>
-                ))}
-              </ul>
-            </dd>
-          </div>
-        </dl>
-
-        <div className="mt-24 md:mt-32 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <p className="t-label muted">{o.group.label}</p>
-          <a href={c.brand.parentUrl} rel="noopener" className="btn self-start" data-magnetic>
-            {o.group.link}
-          </a>
-        </div>
+        </Block>
       </div>
     </section>
   );

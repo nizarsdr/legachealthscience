@@ -39,8 +39,11 @@ Signal is not a text colour on white (contrast ~2:1). Use `--signal-ink` for tex
 
 ## Grid & detail
 - 12 columns (`.grid12`), margin `--margin`, gutter `--gutter`. Asymmetric but aligned.
-- One hairline per section, under its label (`SectionHead`). No borders on rows, cells, cards or columns;
-  separate with whitespace instead. Grain overlay 3%.
+- Every section uses `components/ui/Section.tsx`: a hairline across the top, the label in cols 1–3,
+  heading + one intro sentence in cols 4–12. Everything else in the section (`<Block>`) aligns to
+  col 4, so the reader's eye runs down one edge. Intros lead on from the previous section.
+- Lists use `<Rows>` (title · text · optional aside), divided by hairlines. Those row rules and the
+  section rule are the only lines: no borders on cards, cells, columns or decorative frames. Grain 3%.
 - Square corners everywhere. Buttons are hairline rectangles that fill on hover. **No pills.**
 
 ## Simplicity (the client asked for less)

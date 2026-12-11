@@ -39,7 +39,7 @@ components/
               MotionController, LegalModals, CookieBanner
   sections/   Hero(+Motion), Approach, Companies(+Track), Science,
               Presence(+WorldMap, OfficeButton), Ownership, Insights, Contact
-  ui/         SectionHead, Clock, ContactForm, HelixStatic
+  ui/         Section (layout: SectionIntro, Block, Rows), Clock, ContactForm, HelixStatic
   gl/         helix.ts (WebGL particle field, lazy)
 content/      en.ts (all copy), index.ts (locales)
 lib/          motion.ts, land-dots.json (map mask; regenerate with scripts/build-land-dots.mjs)

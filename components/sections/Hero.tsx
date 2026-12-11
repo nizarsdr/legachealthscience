@@ -3,7 +3,7 @@ import { HelixStatic } from "@/components/ui/HelixStatic";
 import { HeroMotion } from "./HeroMotion";
 
 /**
- * 01 Hero: full viewport. Headline, one sentence, one quiet line.
+ * Hero: who we are in one line, what we do in one sentence, where to go next.
  * Static SVG helix poster (LCP-safe, reduced-motion fallback); <HeroMotion>
  * lazily mounts the WebGL helix and runs the entrance.
  */
@@ -17,6 +17,7 @@ export function Hero({ c }: { c: Content }) {
       <HeroMotion />
 
       <div className="wrap relative flex min-h-[100svh] flex-col justify-end pb-14 md:pb-20 pt-[calc(var(--nav-h)+56px)]">
+        <p data-hero-fade className="t-label muted mb-6 md:mb-8">{h.label}</p>
         <h1 id="hero-title" className="t-display">
           {h.headline.map((line) => (
             <span key={line} data-hero-line className="block overflow-hidden pb-[0.06em] -mb-[0.06em]">
@@ -24,13 +25,18 @@ export function Hero({ c }: { c: Content }) {
             </span>
           ))}
         </h1>
-        <div className="grid12 mt-10 md:mt-14 gap-y-6 items-end">
-          <p data-hero-fade className="t-lead muted col-span-12 md:col-span-6 lg:col-span-4 max-w-[40ch]">
+        <div className="grid12 mt-10 md:mt-12 gap-y-8 items-end">
+          <p data-hero-fade className="t-lead muted col-span-12 md:col-span-7 lg:col-span-5 max-w-[44ch]">
             {h.descriptor}
           </p>
-          <p data-hero-fade className="t-label muted col-span-12 md:col-span-6 lg:col-start-9 lg:col-span-4 md:text-right">
-            {h.meta}
-          </p>
+          <div data-hero-fade className="col-span-12 md:col-span-5 lg:col-start-8 lg:col-span-5 flex flex-wrap items-center gap-x-8 gap-y-4 md:justify-end">
+            <a href="#companies" className="btn" data-magnetic>
+              {h.cta.primary}
+            </a>
+            <a href="#contact" className="link-wipe t-label">
+              {h.cta.secondary}
+            </a>
+          </div>
         </div>
       </div>
     </section>

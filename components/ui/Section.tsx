@@ -1,0 +1,71 @@
+import type { ReactNode } from "react";
+
+/**
+ * The page's one layout system. Every section reads the same way:
+ *
+ *   ─────────────────────────────────────────────────────────── (one hairline)
+ *   LABEL         Heading
+ *   (cols 1–3)    Intro sentence that leads on from the section before
+ *                 (cols 4–12: everything in the section aligns here)
+ *
+ * <Block> continues a section on the same two columns (optional sub-label
+ * on the left), and <Rows> is the shared list pattern (title · text · aside).
+ */
+export function SectionIntro({
+  id,
+  label,
+  title,
+  intro,
+}: {
+  id: string;
+  label: string;
+  title: ReactNode;
+  intro?: ReactNode;
+}) {
+  return (
+    <div className="grid12 gap-y-5 border-t border-[var(--rule)] pt-6 md:pt-8">
+      <p className="t-label muted col-span-12 lg:col-span-3 lg:pt-3">{label}</p>
+      <div className="col-span-12 lg:col-span-9">
+        <h2 id={id} data-reveal className="t-h2 max-w-[22ch]">
+          {title}
+        </h2>
+        {intro && <div data-fade className="t-lead muted mt-6 max-w-[48ch] space-y-4">{intro}</div>}
+      </div>
+    </div>
+  );
+}
+
+export function Block({ label, children, className = "" }: { label?: string; children: ReactNode; className?: string }) {
+  return (
+    <div className={`grid12 gap-y-5 mt-16 md:mt-24 ${className}`}>
+      <div className="col-span-12 lg:col-span-3">{label && <p className="t-label muted lg:pt-6">{label}</p>}</div>
+      <div className="col-span-12 lg:col-span-9">{children}</div>
+    </div>
+  );
+}
+
+export type Row = { key: string; title: ReactNode; body?: ReactNode; aside?: ReactNode };
+
+const SPAN: Record<number, string> = { 2: "md:col-span-2", 3: "md:col-span-3", 4: "md:col-span-4", 5: "md:col-span-5", 6: "md:col-span-6", 7: "md:col-span-7", 8: "md:col-span-8", 9: "md:col-span-9" };
+
+export function Rows({ items, titleSpan = 4 }: { items: Row[]; titleSpan?: 3 | 4 | 5 }) {
+  return (
+    <ul className="border-b border-[var(--rule)]">
+      {items.map((it) => {
+        const bodySpan = 12 - titleSpan - (it.aside !== undefined ? 2 : 0);
+        return (
+          <li
+            key={it.key}
+            data-fade
+            className="grid grid-cols-12 items-baseline gap-x-[var(--gutter)] gap-y-2 border-t border-[var(--rule)] py-5 md:py-6"
+          >
+            <div className={`${it.aside !== undefined ? "col-span-8" : "col-span-12"} ${SPAN[titleSpan]} text-[18px] leading-snug tracking-[-0.01em]`}>{it.title}</div>
+            {it.body !== undefined && <div className={`order-3 md:order-2 col-span-12 ${SPAN[bodySpan]} t-body`}>{it.body}</div>}
+            {/* aside sits beside the title on phones, at the row's end from md up */}
+            {it.aside !== undefined && <div className="order-2 md:order-3 col-span-4 md:col-span-2 text-right">{it.aside}</div>}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

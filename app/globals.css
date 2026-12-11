@@ -117,8 +117,12 @@ body {
   position: relative;
   background: var(--bg);
   color: var(--fg);
-  padding-block: clamp(96px, 14vw, 220px);
+  padding-block: clamp(72px, 9vw, 144px);
 }
+/* consecutive sections on the same background: the hairline is the divider,
+   so the second one drops its top padding instead of doubling the gap */
+.theme-navy + .theme-navy,
+.section--plain + .section--plain { padding-top: 0; }
 
 /* ─── Typography ───────────────────────────────────────────────────────── */
 
@@ -153,7 +157,7 @@ body {
   letter-spacing: -0.01em;
 }
 .t-body {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.6;
   color: var(--fg-muted);
 }
@@ -252,19 +256,6 @@ body {
 }
 .btn:hover::before {
   transform: scaleY(1);
-}
-
-/* ─── Marquee (static in stage 1; animated in later stages) ────────────── */
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 80s linear infinite;
-}
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
 }
 
 /* ─── Film grain overlay (3%) ──────────────────────────────────────────── */
@@ -376,6 +367,14 @@ body {
   -webkit-overflow-scrolling: touch;
 }
 .companies-viewport::-webkit-scrollbar { display: none; }
+/* the track starts on the content column (cols 4–12) and runs off the right edge */
+.companies-track { padding-inline: var(--margin); }
+@media (min-width: 1024px) {
+  .companies-track {
+    padding-left: calc(var(--margin) + 3 * (100vw - 2 * var(--margin) - 11 * var(--gutter)) / 12 + 3 * var(--gutter));
+  }
+  .companies-viewport { scroll-padding-inline-start: calc(var(--margin) + 3 * (100vw - 2 * var(--margin) - 11 * var(--gutter)) / 12 + 3 * var(--gutter)); }
+}
 .companies-card-wrap {
   width: min(84vw, 420px);
   scroll-snap-align: start;
@@ -396,7 +395,7 @@ body {
 .companies.is-pinned .companies-viewport { overflow: visible; scroll-snap-type: none; }
 
 .company-card {
-  min-height: clamp(320px, 42vh, 420px);
+  min-height: clamp(260px, 32vh, 320px);
 }
 
 /* ─── World map ────────────────────────────────────────────────────────── */
