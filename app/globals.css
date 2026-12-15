@@ -432,7 +432,7 @@ body {
 @keyframes panel-in { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
 
 /* ─── Word reveal (split by MotionController) ──────────────────────────── */
-.rv-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.rv-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.2em; margin-bottom: -0.2em; }
 .rv-word { display: inline-block; will-change: transform; }
 /* key words shift weight on hover; letter-spacing compensates the wider glyphs */
 .rv-word--hover { transition: font-weight 0.8s var(--ease-swiss), letter-spacing 0.8s var(--ease-swiss); }

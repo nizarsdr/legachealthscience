@@ -19,7 +19,7 @@ export function Hero({ c }: { c: Content }) {
       <div className="wrap relative flex min-h-[100svh] flex-col justify-end pb-14 md:pb-20 pt-[calc(var(--nav-h)+56px)]">
         <h1 id="hero-title" className="t-display">
           {h.headline.map((line) => (
-            <span key={line} data-hero-line className="block overflow-hidden pb-[0.06em] -mb-[0.06em]">
+            <span key={line} data-hero-line className="block overflow-hidden pb-[0.22em] -mb-[0.22em]">
               <span className="block">{line}</span>
             </span>
           ))}
