@@ -229,10 +229,59 @@ export function createField(canvas: HTMLCanvasElement, opts: { reduced: boolean 
     }));
   };
 
+  // Two modes, chosen by layout:
+  // - rail (≥1024px): one fixed canvas over the page; the cloud travels between
+  //   the sticky left-column slots and morphs on the way.
+  // - inline (<1024px): the canvas is moved *into* the visible slot, so it
+  //   scrolls natively with the content (no lag) and can never cover text.
+  //   Between figures it fades out, moves, and re-forms in place. Nothing is
+  //   drawn while no slot is on screen.
+  const inline = matchMedia("(max-width: 1023px)").matches;
+  const visible = new Map<Element, number>();
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((e) => visible.set(e.target, e.isIntersecting ? e.intersectionRatio : 0)),
+    { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1] },
+  );
+  let host: Slot | null = null;
+
+  function sizeTo(w: number, h: number) {
+    renderer.setSize(w, h, false);
+    material.uniforms.uView.value = [w, h];
+  }
+
   function layout() {
-    renderer.setSize(innerWidth, innerHeight, false);
-    material.uniforms.uView.value = [innerWidth, innerHeight];
     collect();
+    if (inline) {
+      io.disconnect();
+      slots.filter((s) => s.el.offsetWidth).forEach((s) => io.observe(s.el));
+      if (host) sizeTo(host.el.clientWidth, host.el.clientHeight);
+    } else {
+      sizeTo(innerWidth, innerHeight);
+    }
+  }
+
+  function attach(s: Slot) {
+    host = s;
+    s.el.style.position = "relative";
+    s.el.appendChild(canvas);
+    Object.assign(canvas.style, { position: "absolute", inset: "0", width: "100%", height: "100%", zIndex: "0" });
+    const w = s.el.clientWidth;
+    const h = s.el.clientHeight;
+    sizeTo(w, h);
+    rect.x = w / 2;
+    rect.y = h / 2;
+    rect.r = Math.min(w, h) * 0.44 * (opts.reduced ? 1 : 0.86); // settles to full size as it fades in
+    // phones: arrive already formed (no morph through a cloud), just fade in
+    for (let i = 0; i < 6; i++) weights[i] = i === s.fig ? 1 : 0;
+    setColor(s.section, true);
+  }
+
+  function setColor(section: HTMLElement, now = false) {
+    if (section === activeSection) return;
+    activeSection = section;
+    const fg = getComputedStyle(section).getPropertyValue("--fg").trim();
+    target.set(fg.startsWith("#") ? fg : "#141c2b");
+    if (now) color.copy(target);
   }
 
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -255,6 +304,34 @@ export function createField(canvas: HTMLCanvasElement, opts: { reduced: boolean 
   let placed = false;
   const rect = { x: 0, y: 0, r: 100 };
   const weights = [1, 0, 0, 0, 0, 0];
+  const ease = (rate: number, dt: number) => (opts.reduced ? 1 : 1 - Math.pow(rate, dt));
+
+  /** Rail mode: the section crossing the middle of the viewport owns the cloud. */
+  function pickRail(): Slot | null {
+    // at the very bottom of the page, the footer wins even if it is short
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    const line = atEnd ? innerHeight - 1 : innerHeight * 0.5;
+    for (const s of slots) {
+      if (!s.el.offsetWidth) continue; // the other breakpoint's slot
+      const r = s.section.getBoundingClientRect();
+      if (r.top <= line && r.bottom > line) return s;
+    }
+    return null;
+  }
+
+  /** Inline mode: the most visible slot on screen, if any. */
+  function pickInline(): Slot | null {
+    let best: Slot | null = null;
+    let ratio = 0.15;
+    for (const s of slots) {
+      const v = visible.get(s.el) ?? 0;
+      if (v > ratio) {
+        ratio = v;
+        best = s;
+      }
+    }
+    return best;
+  }
 
   let raf = 0;
   let last = performance.now();
@@ -264,50 +341,48 @@ export function createField(canvas: HTMLCanvasElement, opts: { reduced: boolean 
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     const u = material.uniforms;
-
-    // active section: the one crossing the middle of the viewport
-    // (at the very bottom of the page, the footer wins even if it is short)
-    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
-    const line = atEnd ? innerHeight - 1 : innerHeight * 0.5;
-    let slot: Slot | null = null;
-    for (const s of slots) {
-      if (!s.el.offsetWidth) continue; // the other breakpoint's slot
-      const r = s.section.getBoundingClientRect();
-      if (r.top <= line && r.bottom > line) {
-        slot = s;
-        break;
-      }
-    }
-
     let opacityTarget = 0;
-    if (slot) {
-      const b = slot.el.getBoundingClientRect();
-      const tx = b.left + b.width / 2;
-      const ty = b.top + b.height / 2;
-      const tr = Math.min(b.width, b.height) * 0.44;
-      const k = opts.reduced || !placed ? 1 : 1 - Math.pow(0.0006, dt); // ≈ 0.12 per frame at 60fps
-      rect.x += (tx - rect.x) * k;
-      rect.y += (ty - rect.y) * k;
-      rect.r += (tr - rect.r) * k;
-      placed = true;
-      weights.forEach((w, i) => {
-        const goal = i === slot!.fig ? 1 : 0;
-        weights[i] = opts.reduced ? goal : w + (goal - w) * (1 - Math.pow(0.02, dt)); // ≈ 1s morph
-      });
-      if (slot.section !== activeSection) {
-        activeSection = slot.section;
-        const fg = getComputedStyle(slot.section).getPropertyValue("--fg").trim();
-        target.set(fg.startsWith("#") ? fg : "#141c2b");
+    let fig = -1;
+
+    if (inline) {
+      const want = pickInline();
+      if (want && want !== host) {
+        // fade the current figure out before moving the canvas
+        if (host && u.uOpacity.value > 0.04 && !opts.reduced) opacityTarget = 0;
+        else attach(want);
       }
-      opacityTarget = 1;
+      if (want && want === host) {
+        setColor(want.section);
+        opacityTarget = 1;
+        fig = want.fig;
+        rect.r += (Math.min(host.el.clientWidth, host.el.clientHeight) * 0.44 - rect.r) * ease(0.05, dt);
+      }
+      if (!want && u.uOpacity.value < 0.01) return; // idle: nothing on screen
     } else {
-      activeSection = null;
+      const slot = pickRail();
+      if (slot) {
+        const b = slot.el.getBoundingClientRect();
+        const k = !placed ? 1 : ease(0.0006, dt); // ≈ 0.12 per frame at 60fps
+        rect.x += (b.left + b.width / 2 - rect.x) * k;
+        rect.y += (b.top + b.height / 2 - rect.y) * k;
+        rect.r += (Math.min(b.width, b.height) * 0.44 - rect.r) * k;
+        placed = true;
+        setColor(slot.section);
+        opacityTarget = 1;
+        fig = slot.fig;
+      } else {
+        activeSection = null;
+        if (u.uOpacity.value < 0.01) placed = false; // next entry starts in place, not mid-air
+      }
     }
 
-    color.lerp(target, opts.reduced ? 1 : 1 - Math.pow(0.01, dt));
+    if (fig >= 0) {
+      for (let i = 0; i < 6; i++) weights[i] += ((i === fig ? 1 : 0) - weights[i]) * ease(0.02, dt); // ≈ 1s morph
+    }
+    color.lerp(target, ease(0.01, dt));
     u.uColor.value.copy(color);
-    u.uOpacity.value += (opacityTarget - u.uOpacity.value) * (opts.reduced ? 1 : 1 - Math.pow(0.004, dt));
-    if (!slot && u.uOpacity.value < 0.01) placed = false; // next entry starts in place, not mid-air
+    // out faster than in, so a figure never lingers half-formed
+    u.uOpacity.value += (opacityTarget - u.uOpacity.value) * ease(opacityTarget ? 0.02 : 0.0002, dt);
 
     if (!opts.reduced) {
       u.uTime.value += dt;
@@ -332,6 +407,7 @@ export function createField(canvas: HTMLCanvasElement, opts: { reduced: boolean 
 
   return function dispose() {
     cancelAnimationFrame(raf);
+    io.disconnect();
     themeObserver.disconnect();
     removeEventListener("pointermove", onPointer);
     removeEventListener("resize", onResize);

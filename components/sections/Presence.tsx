@@ -11,7 +11,7 @@ import { OfficeButton } from "./OfficeButton";
 export function Presence({ c }: { c: Content }) {
   const p = c.presence;
   return (
-    <Section id="presence" label={p.label} title={p.title} intro={p.intro} figure="globe" bgShift className="theme-navy" style={{ background: "var(--bg)" }}>
+    <Section id="presence" label={p.label} title={p.title} intro={p.intro} figure="globe" className="theme-navy" style={{ background: "var(--bg)" }}>
       <div className="mt-12 md:mt-16">
         <WorldMap c={c} />
       </div>

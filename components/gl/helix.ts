@@ -177,12 +177,25 @@ export function createHelix(canvas: HTMLCanvasElement, opts: HelixOptions) {
     const visW = visH * camera.aspect;
     const portrait = camera.aspect < 0.9;
     const u = material.uniforms;
-    // Helix lives in the open band between the label row and the headline.
-    u.uLen.value = visW * (portrait ? 1.5 : 1.12);
-    u.uRad.value = visH * (portrait ? 0.065 : 0.1);
-    u.uTilt.value = portrait ? -0.28 : -0.03;
-    u.uLift.value = visH * (portrait ? 0.24 : 0.19);
-    u.uTurns.value = portrait ? 2.2 : 3.6;
+    // Helix lives in the open band between the nav and the headline.
+    u.uLen.value = visW * (portrait ? 1.25 : 1.12);
+    u.uRad.value = visH * 0.1;
+    u.uTilt.value = portrait ? 0 : -0.03;
+    u.uLift.value = visH * 0.19;
+    u.uTurns.value = portrait ? 2.4 : 3.6;
+    if (portrait) {
+      // phones: measure the free band above the headline and fit the helix in
+      // it, level and fully clear of the text
+      const title = document.getElementById("hero-title");
+      const top = canvas.getBoundingClientRect().top;
+      const navH = 64;
+      const bandTop = navH + 12;
+      const bandBottom = title ? title.getBoundingClientRect().top - top - 16 : h * 0.35;
+      const band = Math.max(60, bandBottom - bandTop);
+      const pxPerUnit = h / visH;
+      u.uRad.value = Math.min(visW * 0.16, (band * 0.32) / pxPerUnit);
+      u.uLift.value = (h / 2 - (bandTop + band / 2)) / pxPerUnit;
+    }
 
     // Dot grid: spacing tuned to ~22px on screen
     const pxPerUnit = h / visH;
@@ -272,6 +285,7 @@ export function createHelix(canvas: HTMLCanvasElement, opts: HelixOptions) {
   document.addEventListener("visibilitychange", onVis);
 
   layout();
+  document.fonts?.ready.then(layout); // the headline moves once fonts load
   syncColor();
   onScroll();
   raf = requestAnimationFrame(frame);
