@@ -81,6 +81,11 @@ export const en = {
     intro:
       "Both are Swiss companies headquartered in Zug, each run by its own team with a clear purpose and the backing of a long-term family owner.",
     visit: "Visit company",
+    tree: {
+      label: "Group structure",
+      owner: { role: "Owner", name: "LegaC Capital AG", detail: "Single family office · Zug" },
+      holding: { role: "Holding", name: "LegaC Health Sciences AG", detail: "Health science & longevity · Zug" },
+    },
     items: [
       {
         id: "palm",

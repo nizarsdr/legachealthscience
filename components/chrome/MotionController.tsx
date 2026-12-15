@@ -10,6 +10,7 @@ import { setupGsap, ScrollTrigger, prefersReducedMotion, onReady } from "@/lib/m
  *   data-reveal            heading: split into words, masked slide-up on enter
  *   data-reveal-hover      …and words shift weight on hover
  *   data-fade              fade + 16px rise on enter (batched)
+ *   data-tree              connectors draw and nodes appear in data-tree-order
  *   data-magnetic          element drifts toward the pointer (fine pointers)
  *   data-bg-shift          section background crossfades from the previous
  *                          section's colour into its own as it enters
@@ -52,6 +53,26 @@ export function MotionController() {
         start: "top 90%",
         once: true,
         onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, duration: 0.7, stagger: 0.05 }),
+      });
+
+      // ── Trees: connectors draw in, nodes appear, in data-tree-order ───────
+      document.querySelectorAll<HTMLElement>("[data-tree]").forEach((tree) => {
+        const items = [...tree.querySelectorAll<HTMLElement>("[data-tree-order]")].filter((el) => el.offsetParent !== null);
+        const orders = [...new Set(items.map((el) => Number(el.dataset.treeOrder)))].sort((a, b) => a - b);
+        const tl = gsap.timeline({ paused: true });
+        orders.forEach((o) => {
+          const group = items.filter((el) => Number(el.dataset.treeOrder) === o);
+          group.forEach((el) => {
+            const line = el.dataset.treeLine;
+            if (line === "y") gsap.set(el, { scaleY: 0, transformOrigin: "50% 0%" });
+            else if (line === "x") gsap.set(el, { scaleX: 0, transformOrigin: "50% 50%" });
+            else if (line === "x-left") gsap.set(el, { scaleX: 0, transformOrigin: "0% 50%" });
+            else gsap.set(el, { opacity: 0, y: 14 });
+          });
+          const isLine = !!group[0].dataset.treeLine;
+          tl.to(group, isLine ? { scaleX: 1, scaleY: 1, duration: 0.35, ease: "power2.inOut" } : { opacity: 1, y: 0, duration: 0.6, stagger: 0.08 }, isLine ? ">-0.15" : ">-0.1");
+        });
+        ScrollTrigger.create({ trigger: tree, start: "top 78%", once: true, onEnter: () => tl.play() });
       });
 
       // ── Background crossfade into navy sections ───────────────────────
