@@ -53,7 +53,7 @@ export function Section({
               {title}
             </h2>
             {intro && <div data-fade className="t-lead muted mt-6 max-w-[48ch] space-y-4">{intro}</div>}
-            {figure && <div data-figure={figure} aria-hidden className="figure-slot lg:hidden mx-auto mt-8 h-[220px] w-[220px]" />}
+            {figure && <div data-figure={figure} aria-hidden className="figure-slot lg:hidden -mx-[var(--margin)] mt-6 h-[min(92vw,380px)]" />}
             {children}
           </div>
         </div>

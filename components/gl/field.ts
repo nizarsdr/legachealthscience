@@ -31,6 +31,7 @@ const vertex = /* glsl */ `
   uniform vec2  uView;   // viewport, css px
   uniform vec3  uRect;   // centre x, centre y, radius (css px)
   uniform vec2  uMouse;
+  uniform float uScatter; // phones: 0 = formed, 1 = scattered across the stage
   uniform float uW[6];
   attribute vec3 s1;
   attribute vec3 s2;
@@ -38,6 +39,7 @@ const vertex = /* glsl */ `
   attribute vec3 s4;
   attribute vec3 s5;
   attribute float aSeed;
+  attribute vec3 aFar;
   varying float vA;
 
   mat3 rotX(float a){ float c=cos(a), s=sin(a); return mat3(1.,0.,0., 0.,c,s, 0.,-s,c); }
@@ -56,13 +58,20 @@ const vertex = /* glsl */ `
     float spin = mix(uSpin, sin(uSpin * 1.6) * 0.42, flatW);
     p = rotX(mix(0.32, 0.12, flatW) + uMouse.y * 0.2) * rotY(spin + uMouse.x * 0.35) * p;
 
+    // scroll-scrubbed assembly: each particle flies in on its own schedule,
+    // swirling, so the figure builds up from dust as it scrolls into view
+    float k = smoothstep(aSeed * 0.55, aSeed * 0.55 + 0.45, uScatter);
+    float sw = k * (1.4 + aSeed);
+    vec3 far = rotY(sw) * aFar;
+    p = mix(p, far, k);
+
     float persp = 1.0 / (1.0 - p.z * 0.22);
     vec2 px = uRect.xy + vec2(p.x, -p.y) * uRect.z * persp;
     gl_Position = vec4(px.x / uView.x * 2.0 - 1.0, 1.0 - px.y / uView.y * 2.0, 0.0, 1.0);
 
     float depth = smoothstep(-1.0, 1.0, p.z);
     gl_PointSize = uSize * uPR * (0.65 + depth * 0.7);
-    vA = 0.16 + 0.64 * depth;
+    vA = (0.16 + 0.64 * depth) * (1.0 - k * 0.45);
   }
 `;
 
@@ -175,6 +184,7 @@ const make: Record<FigureName, () => V> = {
 
 export function createField(canvas: HTMLCanvasElement, opts: { reduced: boolean }) {
   const mobile = matchMedia("(max-width: 1023px), (pointer: coarse)").matches;
+  const inlineMode = matchMedia("(max-width: 1023px)").matches;
   const COUNT = mobile ? 2600 : 4200;
   const pr = Math.min(devicePixelRatio || 1, mobile ? 1.5 : 2);
 
@@ -193,6 +203,10 @@ export function createField(canvas: HTMLCanvasElement, opts: { reduced: boolean 
   const seeds = new Float32Array(COUNT);
   for (let i = 0; i < COUNT; i++) seeds[i] = rnd();
   geometry.setAttribute("aSeed", new BufferAttribute(seeds, 1));
+  // scattered positions: a wide, shallow cloud filling a full-width stage
+  const far = new Float32Array(COUNT * 3);
+  for (let i = 0; i < COUNT; i++) far.set([(rnd() * 2 - 1) * 1.6, (rnd() * 2 - 1) * 1.05, (rnd() * 2 - 1) * 0.6], i * 3);
+  geometry.setAttribute("aFar", new BufferAttribute(far, 3));
 
   const material = new ShaderMaterial({
     vertexShader: vertex,
@@ -209,6 +223,7 @@ export function createField(canvas: HTMLCanvasElement, opts: { reduced: boolean 
       uView: { value: [innerWidth, innerHeight] },
       uRect: { value: [innerWidth * 0.15, innerHeight * 0.5, 100] },
       uMouse: { value: [0, 0] },
+      uScatter: { value: 0 },
       uW: { value: [1, 0, 0, 0, 0, 0] },
       uColor: { value: new Color("#141c2b") },
       uOpacity: { value: 0 },
@@ -236,7 +251,7 @@ export function createField(canvas: HTMLCanvasElement, opts: { reduced: boolean 
   //   scrolls natively with the content (no lag) and can never cover text.
   //   Between figures it fades out, moves, and re-forms in place. Nothing is
   //   drawn while no slot is on screen.
-  const inline = matchMedia("(max-width: 1023px)").matches;
+  const inline = inlineMode;
   const visible = new Map<Element, number>();
   const io = new IntersectionObserver(
     (entries) => entries.forEach((e) => visible.set(e.target, e.isIntersecting ? e.intersectionRatio : 0)),
@@ -270,7 +285,8 @@ export function createField(canvas: HTMLCanvasElement, opts: { reduced: boolean 
     sizeTo(w, h);
     rect.x = w / 2;
     rect.y = h / 2;
-    rect.r = Math.min(w, h) * 0.44 * (opts.reduced ? 1 : 0.86); // settles to full size as it fades in
+    rect.r = Math.min(w, h) * 0.42;
+    if (!opts.reduced) material.uniforms.uScatter.value = 1; // arrives as dust and assembles with the scroll
     // phones: arrive already formed (no morph through a cloud), just fade in
     for (let i = 0; i < 6; i++) weights[i] = i === s.fig ? 1 : 0;
     setColor(s.section, true);
@@ -290,6 +306,23 @@ export function createField(canvas: HTMLCanvasElement, opts: { reduced: boolean 
     mouse.ty = (e.clientY / innerHeight) * 2 - 1;
   };
   addEventListener("pointermove", onPointer, { passive: true });
+  // phones: the finger tilts the figure while you scroll, and it settles back on release
+  const onTouch = (e: TouchEvent) => {
+    const t = e.touches[0];
+    if (!t) return;
+    mouse.tx = ((t.clientX / innerWidth) * 2 - 1) * 1.6;
+    mouse.ty = ((t.clientY / innerHeight) * 2 - 1) * 0.8;
+  };
+  const onTouchEnd = () => {
+    mouse.tx = 0;
+    mouse.ty = 0;
+  };
+  if (inlineMode) {
+    addEventListener("touchmove", onTouch, { passive: true });
+    addEventListener("touchend", onTouchEnd, { passive: true });
+  }
+  let lastScroll = scrollY;
+  let spinKick = 0;
 
   let resizeRaf = 0;
   const onResize = () => {
@@ -355,7 +388,18 @@ export function createField(canvas: HTMLCanvasElement, opts: { reduced: boolean 
         setColor(want.section);
         opacityTarget = 1;
         fig = want.fig;
-        rect.r += (Math.min(host.el.clientWidth, host.el.clientHeight) * 0.44 - rect.r) * ease(0.05, dt);
+        rect.r += (Math.min(host.el.clientWidth, host.el.clientHeight) * 0.42 - rect.r) * ease(0.05, dt);
+        if (!opts.reduced) {
+          // where the stage sits in the viewport: centre fraction, 1 = bottom edge, 0 = top
+          const b = host.el.getBoundingClientRect();
+          const c = (b.top + b.height / 2) / innerHeight;
+          const sm = (a: number, z: number, x: number) => {
+            const t = Math.min(1, Math.max(0, (x - a) / (z - a)));
+            return t * t * (3 - 2 * t);
+          };
+          const want = Math.max(sm(0.72, 1.1, c), 1 - sm(-0.1, 0.22, c));
+          u.uScatter.value += (want - u.uScatter.value) * ease(0.0005, dt);
+        }
       }
       if (!want && u.uOpacity.value < 0.01) return; // idle: nothing on screen
     } else {
@@ -386,7 +430,12 @@ export function createField(canvas: HTMLCanvasElement, opts: { reduced: boolean 
 
     if (!opts.reduced) {
       u.uTime.value += dt;
-      u.uSpin.value += dt * 0.22;
+      // scrolling gives the figure a push, which then coasts out
+      const dy = scrollY - lastScroll;
+      lastScroll = scrollY;
+      if (inline) spinKick += Math.max(-0.08, Math.min(0.08, dy * 0.0025));
+      spinKick *= Math.pow(0.04, dt);
+      u.uSpin.value += dt * 0.22 + spinKick;
       mouse.x += (mouse.tx - mouse.x) * 0.04;
       mouse.y += (mouse.ty - mouse.y) * 0.04;
       u.uMouse.value = [mouse.x, mouse.y];
@@ -410,6 +459,8 @@ export function createField(canvas: HTMLCanvasElement, opts: { reduced: boolean 
     io.disconnect();
     themeObserver.disconnect();
     removeEventListener("pointermove", onPointer);
+    removeEventListener("touchmove", onTouch);
+    removeEventListener("touchend", onTouchEnd);
     removeEventListener("resize", onResize);
     geometry.dispose();
     material.dispose();
