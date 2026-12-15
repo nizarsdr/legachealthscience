@@ -208,7 +208,9 @@ export const en = {
 
   footer: {
     cities: "Zug · Monaco · Dubai",
-    parentCredit: "LegaC Capital AG, Zug, Switzerland",
+    statement: "A Swiss health science and longevity group, wholly owned by LegaC Capital AG.",
+    columns: { pages: "Pages", contact: "Contact", group: "Group", legal: "Legal" },
+    top: "Back to top",
     legal: [
       { id: "imprint", label: "Imprint" },
       { id: "privacy", label: "Privacy" },

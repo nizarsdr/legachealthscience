@@ -12,7 +12,7 @@
  *   cell    – Science (membrane, nucleus, cytoplasm)
  *   globe   – Presence (latitude and meridian rings)
  *   lineage – Ownership (family office → holding → two companies)
- *   torus   – spare (not used by a section at the moment)
+ *   torus   – Footer (closing ring)
  *
  * All figures are precomputed per particle; the vertex shader blends them with
  * six weights the CPU eases toward the active figure. Colour follows the active
@@ -224,7 +224,7 @@ export function createField(canvas: HTMLCanvasElement, opts: { reduced: boolean 
   const collect = () => {
     slots = [...document.querySelectorAll<HTMLElement>("[data-figure]")].map((el) => ({
       el,
-      section: el.closest("section") as HTMLElement,
+      section: el.closest("section, footer") as HTMLElement,
       fig: Math.max(0, FIGURES.indexOf(el.dataset.figure as FigureName)),
     }));
   };
@@ -266,7 +266,9 @@ export function createField(canvas: HTMLCanvasElement, opts: { reduced: boolean 
     const u = material.uniforms;
 
     // active section: the one crossing the middle of the viewport
-    const line = innerHeight * 0.5;
+    // (at the very bottom of the page, the footer wins even if it is short)
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    const line = atEnd ? innerHeight - 1 : innerHeight * 0.5;
     let slot: Slot | null = null;
     for (const s of slots) {
       if (!s.el.offsetWidth) continue; // the other breakpoint's slot

@@ -31,7 +31,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       locale,
     },
     twitter: { card: "summary_large_image", title: c.meta.title, description: c.meta.description },
-    icons: { icon: "/favicon.svg" },
+    icons: {
+      icon: [
+        { url: "/favicon.svg", type: "image/svg+xml" },
+        { url: "/icon-32.png", sizes: "32x32", type: "image/png" },
+      ],
+      apple: [{ url: "/apple-icon.png", sizes: "180x180" }],
+    },
   };
 }
 
