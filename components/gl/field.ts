@@ -12,7 +12,7 @@
  *   cell    – Science (membrane, nucleus, cytoplasm)
  *   globe   – Presence (latitude and meridian rings)
  *   lineage – Ownership (family office → holding → two companies)
- *   torus   – Insights
+ *   torus   – spare (not used by a section at the moment)
  *
  * All figures are precomputed per particle; the vertex shader blends them with
  * six weights the CPU eases toward the active figure. Colour follows the active

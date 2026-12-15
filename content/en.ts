@@ -37,7 +37,6 @@ export const en = {
       { id: "science", label: "Science" },
       { id: "presence", label: "Presence" },
       { id: "ownership", label: "Ownership" },
-      { id: "insights", label: "Insights" },
       { id: "contact", label: "Contact" },
     ],
     menu: "Menu",
@@ -179,19 +178,6 @@ export const en = {
       note: "LegaC Capital AG is entered in the commercial register of the Canton of Zug.",
       url: "https://www.zefix.ch/en/search/entity/list?name=LegaC%20Capital%20AG&searchType=exact",
     },
-  },
-
-  insights: {
-    label: "Insights",
-    title: "Notes from the group",
-    intro: "Occasional writing on science, governance and long-term ownership.",
-    items: [
-      // PLACEHOLDER: articles
-      { category: "Perspective", date: "2026-11-18", title: "Why patient capital suits the science of ageing" },
-      { category: "Research", date: "2026-10-02", title: "Biomarkers, and the discipline of measuring slowly" },
-      { category: "Governance", date: "2026-08-21", title: "Clinical governance across four jurisdictions" },
-      { category: "Group", date: "2026-06-30", title: "Establishing LegaC Health Sciences in Zug" },
-    ],
   },
 
   contact: {

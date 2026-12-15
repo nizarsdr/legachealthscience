@@ -38,7 +38,7 @@ components/
   chrome/     Nav, Footer, Preloader, SmoothScroll, Grain,
               MotionController, LegalModals, CookieBanner
   sections/   Hero(+Motion), Approach, Companies(+Track), Science,
-              Presence(+WorldMap, OfficeButton), Ownership, Insights, Contact
+              Presence(+WorldMap, OfficeButton), Ownership, Contact
   ui/         Section (layout: SectionIntro, Block, Rows), Clock, ContactForm, HelixStatic
   gl/         helix.ts (WebGL particle field, lazy)
 content/      en.ts (all copy), index.ts (locales)
@@ -56,7 +56,6 @@ public/brand  logo SVGs (navy, white)
 | Licensed font (Neue Haas Grotesk; Inter Tight is the fallback in use) | add `@font-face` in `app/globals.css`; the stack already lists it first |
 | Company websites (Palm Health AG, Fortra Life AG) | `companies.items[].url` |
 | Offices (Zug, Monaco, Dubai) | `presence.offices` |
-| Insights articles and links | `insights.items` |
 | Registered address, UID, representative, email | `contact`, `legal.imprint` |
 | Formspree endpoint | `contact.form.endpoint` (the form shows an error until set) |
 | Domain | `meta.siteUrl` |

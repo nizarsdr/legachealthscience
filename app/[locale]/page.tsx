@@ -14,7 +14,6 @@ import { Companies } from "@/components/sections/Companies";
 import { Science } from "@/components/sections/Science";
 import { Presence } from "@/components/sections/Presence";
 import { Ownership } from "@/components/sections/Ownership";
-import { Insights } from "@/components/sections/Insights";
 import { Contact } from "@/components/sections/Contact";
 
 export default async function Page({ params }: { params: Promise<{ locale: Locale }> }) {
@@ -35,7 +34,6 @@ export default async function Page({ params }: { params: Promise<{ locale: Local
         <Science c={c} />
         <Presence c={c} />
         <Ownership c={c} />
-        <Insights c={c} />
         <Contact c={c} />
       </main>
       <Footer c={c} locale={locale} />
