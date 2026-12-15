@@ -67,7 +67,7 @@ export function Ownership({ c }: { c: Content }) {
                   {c.companies.items.map((co) => (
                     <li key={co.id}>
                       {name(co.name)}
-                      <p className="mt-0.5">{co.location}</p>
+                      <p className="mt-0.5">{co.sector} · {co.location}</p>
                     </li>
                   ))}
                 </ul>

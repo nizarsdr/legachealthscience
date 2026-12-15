@@ -54,7 +54,7 @@ public/brand  logo SVGs (navy, white)
 | Year established | `brand.established` |
 | Logo / compass mark (drawn from scratch; swap in master artwork) | `components/brand/Mark.tsx`, `public/brand/*.svg`, `public/favicon.svg` |
 | Licensed font (Neue Haas Grotesk; Inter Tight is the fallback in use) | add `@font-face` in `app/globals.css`; the stack already lists it first |
-| Company descriptions and websites (Palm Health AG, Fortra Life AG) | `companies.items` |
+| Company websites (Palm Health AG, Fortra Life AG) | `companies.items[].url` |
 | Offices (Zug, Monaco, Dubai) | `presence.offices` |
 | Insights articles and links | `insights.items` |
 | Registered address, UID, representative, email | `contact`, `legal.imprint` |

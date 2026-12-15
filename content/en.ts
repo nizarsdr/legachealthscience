@@ -92,19 +92,20 @@ export const en = {
       {
         id: "palm",
         name: "Palm Health AG",
+        sector: "Longevity clinics",
         location: "Zug, Switzerland",
         office: "zug",
-        // PLACEHOLDER: one-line description of what Palm Health does
-        description: "A health company of the LegaC group, headquartered in Zug.",
+        description: "Palm Health specialises in longevity clinics.",
         url: "", // PLACEHOLDER: website (link appears when set)
       },
       {
         id: "fortra",
         name: "Fortra Life AG",
+        sector: "Nutrition & supplements",
         location: "Zug, Switzerland",
         office: "zug",
-        // PLACEHOLDER: one-line description of what Fortra Life does
-        description: "A life sciences company of the LegaC group, headquartered in Zug.",
+        description:
+          "A supplements brand for adults who want a simpler way to eat well as they age. Its physician-formulated daily shake, One Complete, combines 25 g of plant protein with fibre, probiotics, vitamins and minerals in two scoops.",
         url: "", // PLACEHOLDER: website (link appears when set)
       },
     ],
