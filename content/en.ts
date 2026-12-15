@@ -58,6 +58,7 @@ export const en = {
     descriptor:
       "A Swiss holding group that builds, owns and stewards companies in health science and longevity, measured in decades rather than quarters.",
     cta: { primary: "Our companies", secondary: "Contact the office" },
+    backing: { label: "Wholly owned by", name: "LegaC Capital AG", detail: "Single family office · Zug, Switzerland" },
   },
 
   approach: {
@@ -85,54 +86,26 @@ export const en = {
     label: "Companies",
     title: "A group of focused companies, each with its own mandate.",
     intro:
-      "Each company is run by its own team, with a clear purpose and the backing of a long-term owner. Together they cover prevention, diagnostics, research, nutrition and data.",
+      "Both are Swiss companies headquartered in Zug, each run by its own team with a clear purpose and the backing of a long-term family owner.",
     visit: "Visit company",
     items: [
-      // PLACEHOLDER: all five companies
       {
-        id: "meridian",
-        name: "Meridian Longevity Clinics",
-        sector: "Longevity clinics",
-        jurisdiction: "Switzerland · Monaco",
+        id: "palm",
+        name: "Palm Health AG",
+        location: "Zug, Switzerland",
         office: "zug",
-        description: "Physician-led preventive health assessments in a network of discreet clinics.",
-        url: "#",
+        // PLACEHOLDER: one-line description of what Palm Health does
+        description: "A health company of the LegaC group, headquartered in Zug.",
+        url: "", // PLACEHOLDER: website (link appears when set)
       },
       {
-        id: "axial",
-        name: "Axial Diagnostics",
-        sector: "Diagnostics & biomarkers",
-        jurisdiction: "Switzerland",
+        id: "fortra",
+        name: "Fortra Life AG",
+        location: "Zug, Switzerland",
         office: "zug",
-        description: "Laboratory diagnostics and biomarker panels developed to clinical-grade standards.",
-        url: "#",
-      },
-      {
-        id: "halden",
-        name: "Halden Regenerative Lab",
-        sector: "Regenerative medicine research",
-        jurisdiction: "Germany · Switzerland",
-        office: "munich",
-        description: "Pre-clinical research into tissue repair and cellular regeneration.",
-        url: "#",
-      },
-      {
-        id: "corvel",
-        name: "Corvel Nutrition Science",
-        sector: "Nutrition science",
-        jurisdiction: "Switzerland",
-        office: "zug",
-        description: "Evidence-based nutritional formulations, studied before they are sold.",
-        url: "#",
-      },
-      {
-        id: "stratum",
-        name: "Stratum Digital Health",
-        sector: "Digital health",
-        jurisdiction: "United Arab Emirates",
-        office: "dubai",
-        description: "Secure software for longitudinal health data, built for clinicians and patients.",
-        url: "#",
+        // PLACEHOLDER: one-line description of what Fortra Life does
+        description: "A life sciences company of the LegaC group, headquartered in Zug.",
+        url: "", // PLACEHOLDER: website (link appears when set)
       },
     ],
   },
@@ -176,12 +149,10 @@ export const en = {
       hq: "Headquarters",
     },
     offices: [
-      // PLACEHOLDER: confirm offices; "hub" = planned / placeholder
+      // Group offices
       { id: "zug", city: "Zug", country: "Switzerland", role: "Headquarters", tz: "Europe/Zurich", lat: 47.1662, lon: 8.5155 },
       { id: "monaco", city: "Monaco", country: "Monaco", role: "Office", tz: "Europe/Monaco", lat: 43.7384, lon: 7.4246 },
       { id: "dubai", city: "Dubai", country: "United Arab Emirates", role: "Office", tz: "Asia/Dubai", lat: 25.2048, lon: 55.2708 },
-      { id: "munich", city: "Munich", country: "Germany", role: "Research hub", tz: "Europe/Berlin", lat: 48.1351, lon: 11.582 },
-      { id: "singapore", city: "Singapore", country: "Singapore", role: "Planned hub", tz: "Asia/Singapore", lat: 1.3521, lon: 103.8198 },
     ],
   },
 
@@ -192,9 +163,8 @@ export const en = {
       "LegaC Health Sciences is wholly owned by LegaC Capital AG, a Swiss single family office in Zug.",
       "Its capital is long-term family capital. There are no outside shareholders, no fund structure and no fund-raising.",
     ],
-    statement: "The group does not accept third-party capital.",
     structure: {
-      parent: { name: "LegaC Capital AG", role: "Single family office · Zug" },
+      parent: { name: "LegaC Capital AG", role: "Single family office · Poststrasse 6, 6300 Zug" },
       holding: { name: "LegaC Health Sciences", role: "Health science & longevity holding" },
       label: "Group structure",
       owner: "Owner",
@@ -202,6 +172,12 @@ export const en = {
       companiesLabel: "Companies",
     },
     group: { label: "Part of the LegaC group", link: "legac.capital" },
+    register: {
+      label: "Commercial register",
+      uid: "CHE-135.650.506",
+      note: "LegaC Capital AG is entered in the commercial register of the Canton of Zug.",
+      url: "https://www.zefix.ch/en/search/entity/list?name=LegaC%20Capital%20AG&searchType=exact",
+    },
   },
 
   insights: {

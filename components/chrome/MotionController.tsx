@@ -39,8 +39,8 @@ export function MotionController() {
         gsap.set(words, { yPercent: 110 });
         gsap.to(words, {
           yPercent: 0,
-          duration: 1.2,
-          stagger: 0.035,
+          duration: 0.8,
+          stagger: 0.025,
           scrollTrigger: { trigger: el, start: "top 86%", once: true },
         });
       });
@@ -51,7 +51,7 @@ export function MotionController() {
       ScrollTrigger.batch(fades, {
         start: "top 90%",
         once: true,
-        onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, duration: 1.1, stagger: 0.08 }),
+        onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, duration: 0.7, stagger: 0.05 }),
       });
 
       // ── Background crossfade into navy sections ───────────────────────

@@ -5,6 +5,7 @@ import { Grain } from "@/components/chrome/Grain";
 import { Preloader } from "@/components/chrome/Preloader";
 import { SmoothScroll } from "@/components/chrome/SmoothScroll";
 import { MotionController } from "@/components/chrome/MotionController";
+import { Figures } from "@/components/chrome/Figures";
 import { LegalModals } from "@/components/chrome/LegalModals";
 import { CookieBanner } from "@/components/chrome/CookieBanner";
 import { Hero } from "@/components/sections/Hero";
@@ -41,6 +42,7 @@ export default async function Page({ params }: { params: Promise<{ locale: Local
       <LegalModals legal={c.legal} />
       <CookieBanner c={c.cookies} />
       <MotionController />
+      <Figures />
       <Grain />
     </>
   );

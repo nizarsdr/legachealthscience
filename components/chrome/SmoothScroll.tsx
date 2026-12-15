@@ -14,7 +14,7 @@ export function SmoothScroll() {
     const gsap = setupGsap();
     if (prefersReducedMotion()) return;
 
-    const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, touchMultiplier: 1.4 });
+    const lenis = new Lenis({ lerp: 0.16, wheelMultiplier: 1, touchMultiplier: 1.4 });
     (window as Window & { __lenis?: Lenis }).__lenis = lenis;
     lenis.on("scroll", ScrollTrigger.update);
     const raf = (t: number) => lenis.raf(t * 1000);
@@ -28,7 +28,7 @@ export function SmoothScroll() {
       const target = id === "#top" ? 0 : (document.querySelector(id) as HTMLElement | null);
       if (target === null) return;
       e.preventDefault();
-      lenis.scrollTo(target, { offset: 0, duration: 1.4 });
+      lenis.scrollTo(target, { offset: 0, duration: 0.9 });
       history.replaceState(null, "", id);
     };
     document.addEventListener("click", onClick);

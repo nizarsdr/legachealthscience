@@ -42,6 +42,12 @@ Signal is not a text colour on white (contrast ~2:1). Use `--signal-ink` for tex
 - Every section uses `components/ui/Section.tsx`: a hairline across the top, the label in cols 1–3,
   heading + one intro sentence in cols 4–12. Everything else in the section (`<Block>`) aligns to
   col 4, so the reader's eye runs down one edge. Intros lead on from the previous section.
+- Each section passes a `figure` to `<Section>` (helix, pair, cell, globe, lineage, torus). The
+  particle field (`components/gl/field.ts`, mounted by `chrome/Figures.tsx`) draws it in the sticky
+  left-column slot and morphs between figures as you scroll: the hero's DNA carrying on down the page.
+  Figures stay abstract and quiet; new ones are added as generators in field.ts.
+- Facts over adjectives: real names, the owner's commercial-register entry and address. Never invent
+  companies, offices, people or figures; mark anything unconfirmed as PLACEHOLDER in content/en.ts.
 - Lists use `<Rows>` (title · text · optional aside), divided by hairlines. Those row rules and the
   section rule are the only lines: no borders on cards, cells, columns or decorative frames. Grain 3%.
 - Square corners everywhere. Buttons are hairline rectangles that fill on hover. **No pills.**
@@ -82,7 +88,7 @@ No stock photos, no people-in-lab-coats, no emoji. Abstract scientific forms ren
 
 ## Quality bar (measured on the production build)
 Lighthouse: desktop 100/97/100/100, mobile 92/97/100/100 (perf/a11y/best/SEO).
-The a11y 97 is target-size on the clustered Zug/Monaco/Munich pins (covered by the office table).
+The a11y 97 is target-size on the clustered Zug/Monaco pins (covered by the office list).
 axe (WCAG 2.2 AA): no other violations in light or dark.
 
 ## Workflow

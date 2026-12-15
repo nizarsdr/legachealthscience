@@ -17,7 +17,6 @@ export function Hero({ c }: { c: Content }) {
       <HeroMotion />
 
       <div className="wrap relative flex min-h-[100svh] flex-col justify-end pb-14 md:pb-20 pt-[calc(var(--nav-h)+56px)]">
-        <p data-hero-fade className="t-label muted mb-6 md:mb-8">{h.label}</p>
         <h1 id="hero-title" className="t-display">
           {h.headline.map((line) => (
             <span key={line} data-hero-line className="block overflow-hidden pb-[0.06em] -mb-[0.06em]">
@@ -38,6 +37,13 @@ export function Hero({ c }: { c: Content }) {
             </a>
           </div>
         </div>
+        <p data-hero-fade className="mt-12 md:mt-16 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[15px]">
+          <span className="t-label muted">{h.backing.label}</span>
+          <a href={c.brand.parentUrl} rel="noopener" className="link-wipe">
+            {h.backing.name}
+          </a>
+          <span className="muted">{h.backing.detail}</span>
+        </p>
       </div>
     </section>
   );

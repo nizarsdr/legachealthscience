@@ -358,45 +358,8 @@ body {
 .js:not(.rm):not(.lhs-failsafe) [data-hero-line] > span { transform: translateY(105%); }
 .js:not(.rm):not(.lhs-failsafe) [data-hero-fade] { opacity: 0; }
 
-/* ─── Companies: horizontal portfolio ──────────────────────────────────── */
-.companies-viewport {
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--margin);
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-.companies-viewport::-webkit-scrollbar { display: none; }
-/* the track starts on the content column (cols 4–12) and runs off the right edge */
-.companies-track { padding-inline: var(--margin); }
-@media (min-width: 1024px) {
-  .companies-track {
-    padding-left: calc(var(--margin) + 3 * (100vw - 2 * var(--margin) - 11 * var(--gutter)) / 12 + 3 * var(--gutter));
-  }
-  .companies-viewport { scroll-padding-inline-start: calc(var(--margin) + 3 * (100vw - 2 * var(--margin) - 11 * var(--gutter)) / 12 + 3 * var(--gutter)); }
-}
-.companies-card-wrap {
-  width: min(84vw, 420px);
-  scroll-snap-align: start;
-  perspective: 1200px;
-}
-@media (min-width: 1024px) {
-  .companies-card-wrap { width: clamp(360px, 30vw, 520px); }
-}
-/* Pinned mode: the section fills the viewport, the track is moved by GSAP */
-.companies.is-pinned { padding-block: 0; }
-.companies.is-pinned .companies-pin {
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-block: calc(var(--nav-h) + 40px) 48px;
-}
-.companies.is-pinned .companies-viewport { overflow: visible; scroll-snap-type: none; }
-
-.company-card {
-  min-height: clamp(260px, 32vh, 320px);
-}
+/* ─── Companies ──────────────────────────────────────────────────────── */
+.company-card { min-height: clamp(240px, 30vh, 300px); }
 
 /* ─── World map ────────────────────────────────────────────────────────── */
 /* edge fade hides the wrap seam: on the cropped clip (phones) or the canvas (md+) */

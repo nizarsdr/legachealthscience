@@ -318,9 +318,11 @@ export function WorldMap({ c }: { c: Content }) {
               <li key={co.id} className="py-4">
                 <p className="text-[17px]">{co.name}</p>
                 <p className="t-body mt-2">{co.description}</p>
-                <a href={co.url} className="link-wipe t-label mt-3 inline-flex">
-                  {c.companies.visit}
-                </a>
+                {co.url && (
+                  <a href={co.url} rel="noopener" className="link-wipe t-label mt-3 inline-flex">
+                    {c.companies.visit}
+                  </a>
+                )}
               </li>
             ))}
             {!byOffice[openOfficeData.id] && <li className="t-body py-4">{m.none}</li>}
