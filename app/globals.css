@@ -359,7 +359,12 @@ body {
 .js:not(.rm):not(.lhs-failsafe) [data-hero-fade] { opacity: 0; }
 
 /* ─── Companies ──────────────────────────────────────────────────────── */
-.company-card { min-height: clamp(240px, 30vh, 300px); }
+/* company nodes in the group tree: compact on phones, full cards from md */
+.tree-co-name { font-weight: 400; font-size: 20px; line-height: 1.15; letter-spacing: -0.02em; }
+@media (min-width: 768px) {
+  .tree-co { min-height: clamp(240px, 30vh, 300px); }
+  .tree-co-name { font-weight: 300; font-size: clamp(28px, 3.4vw, 60px); line-height: 1.06; letter-spacing: -0.03em; }
+}
 
 /* ─── World map ────────────────────────────────────────────────────────── */
 /* edge fade hides the wrap seam: on the cropped clip (phones) or the canvas (md+) */

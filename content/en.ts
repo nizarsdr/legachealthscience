@@ -162,14 +162,6 @@ export const en = {
       "LegaC Health Sciences is wholly owned by LegaC Capital AG, a Swiss single family office in Zug.",
       "Its capital is long-term family capital. There are no outside shareholders, no fund structure and no fund-raising.",
     ],
-    structure: {
-      parent: { name: "LegaC Capital AG", role: "Single family office · Poststrasse 6, 6300 Zug" },
-      holding: { name: "LegaC Health Sciences", role: "Health science & longevity holding" },
-      label: "Group structure",
-      owner: "Owner",
-      holdingLabel: "Holding",
-      companiesLabel: "Companies",
-    },
     group: { label: "Part of the LegaC group", link: "legac.capital" },
     register: {
       label: "Commercial register",
