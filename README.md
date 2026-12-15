@@ -9,7 +9,7 @@ Next.js 15 (App Router) · TypeScript · Tailwind CSS 4 · GSAP + ScrollTrigger 
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000 → redirects to /en
+npm run dev        # http://localhost:3000
 npm run build && npm start
 ```
 
@@ -19,8 +19,7 @@ Deploys to Vercel as a standard Next.js project with no environment variables.
 
 All copy lives in **`content/en.ts`**. Components never contain user-facing text.
 Search for `PLACEHOLDER` to find everything that must be replaced before launch.
-German and French routes (`/de`, `/fr`) exist and currently show English; add
-`content/de.ts` / `content/fr.ts` with the same shape and register them in `content/index.ts`.
+The site is English only and is served at `/` (old `/en`, `/de`, `/fr` links redirect there).
 
 Design rules (palette, type, motion, banned styles) are in **`CLAUDE.md`**.
 
@@ -28,7 +27,7 @@ Design rules (palette, type, motion, banned styles) are in **`CLAUDE.md`**.
 
 ```
 app/
-  [locale]/layout.tsx        metadata, hreflang, JSON-LD, pre-paint theme/intro script
+  [locale]/layout.tsx        metadata, JSON-LD, pre-paint theme/intro script
   [locale]/page.tsx          section order + global chrome
   [locale]/opengraph-image   generated OG image
   sitemap.ts, robots.ts
@@ -41,7 +40,7 @@ components/
               Presence(+WorldMap, OfficeButton), Ownership, Contact
   ui/         Section (layout: SectionIntro, Block, Rows), Clock, ContactForm, HelixStatic
   gl/         helix.ts (WebGL particle field, lazy)
-content/      en.ts (all copy), index.ts (locales)
+content/      en.ts (all copy), index.ts (content loader)
 lib/          motion.ts, land-dots.json (map mask; regenerate with scripts/build-land-dots.mjs)
 public/brand  logo SVGs (navy, white)
 ```

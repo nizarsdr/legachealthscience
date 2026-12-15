@@ -1,6 +1,5 @@
 import type { Content, Locale } from "@/content";
 import { Logo } from "@/components/brand/Logo";
-import { LangSwitch } from "./Nav";
 
 /**
  * Footer: always navy, on the same two-column system as the sections.
@@ -89,7 +88,6 @@ export function Footer({ c, locale }: { c: Content; locale: Locale }) {
         <div className="mt-14 md:mt-16 flex flex-col gap-4 border-t border-[var(--rule)] py-6 text-[13px] md:flex-row md:items-center md:justify-between">
           <span className="muted">{f.copyright}</span>
           <div className="flex items-center gap-8">
-            <LangSwitch c={c} locale={locale} />
             <a href="#top" className="link-wipe t-label">
               {f.top}
             </a>

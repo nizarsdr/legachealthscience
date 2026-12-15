@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import type { Content, Locale } from "@/content";
 
@@ -105,8 +104,6 @@ export function Nav({ c, locale }: { c: Content; locale: Locale }) {
                 </li>
               ))}
             </ul>
-            <span className="h-4 w-px bg-[var(--rule)]" aria-hidden />
-            <LangSwitch c={c} locale={locale} />
             <button
               type="button"
               onClick={toggleTheme}
@@ -176,8 +173,7 @@ export function Nav({ c, locale }: { c: Content; locale: Locale }) {
             ))}
           </ol>
         </nav>
-        <div className="wrap flex items-center justify-between py-6">
-          <LangSwitch c={c} locale={locale} tabbable={open} />
+        <div className="wrap flex items-center justify-end py-6">
           <button type="button" onClick={toggleTheme} tabIndex={open ? 0 : -1} className="t-mono muted">
             {theme === "dark" ? c.nav.theme.dark : c.nav.theme.light}
             <span className="sr-only">: {c.nav.theme.label}</span>
@@ -185,26 +181,5 @@ export function Nav({ c, locale }: { c: Content; locale: Locale }) {
         </div>
       </div>
     </>
-  );
-}
-
-export function LangSwitch({ c, locale, tabbable = true }: { c: Content; locale: Locale; tabbable?: boolean }) {
-  return (
-    <ul className="flex items-center gap-3 t-mono" aria-label="Language">
-      {c.locales.map((l) => (
-        <li key={l.code}>
-          <Link
-            href={`/${l.code}`}
-            hrefLang={l.code}
-            tabIndex={tabbable ? 0 : -1}
-            aria-current={l.code === locale ? "page" : undefined}
-            className={l.code === locale ? "" : "muted hover:text-[var(--fg)] transition-colors"}
-            style={l.code === locale ? { color: "var(--signal-ink)" } : undefined}
-          >
-            {l.label}
-          </Link>
-        </li>
-      ))}
-    </ul>
   );
 }

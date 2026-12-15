@@ -19,16 +19,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: c.meta.title,
     description: c.meta.description,
     alternates: {
-      canonical: `/${locale}`,
-      languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])),
+      canonical: "/",
     },
     openGraph: {
       type: "website",
-      url: `/${locale}`,
+      url: "/",
       siteName: "LegaC Health Sciences",
       title: c.meta.title,
       description: c.meta.description,
-      locale,
+      locale: "en_GB",
     },
     twitter: { card: "summary_large_image", title: c.meta.title, description: c.meta.description },
     icons: {

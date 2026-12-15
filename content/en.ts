@@ -45,12 +45,6 @@ export const en = {
     theme: { light: "Light", dark: "Dark", label: "Toggle colour theme" },
   },
 
-  locales: [
-    { code: "en", label: "EN" },
-    { code: "de", label: "DE" },
-    { code: "fr", label: "FR" },
-  ],
-
   hero: {
     label: "Health science & longevity group",
     headline: ["Longer lives,", "built with patience."],

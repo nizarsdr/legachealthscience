@@ -6,7 +6,7 @@ scientific character. **Restraint is the brief.**
 
 ## Stack
 Next.js 15 (App Router) · TypeScript · Tailwind 4 · GSAP + ScrollTrigger · Lenis · Three.js (raw).
-Routes: `app/[locale]` (en populated; de/fr fall back to en). `middleware.ts` redirects `/`.
+English only. The page lives in `app/[locale]` (locale `en`); `middleware.ts` serves it at `/` and redirects `/en`, `/de`, `/fr` there. No language switch.
 
 ## Where things live
 - `content/en.ts`: **all copy**. Components never hard-code user-facing text. `// PLACEHOLDER` marks launch blockers.
