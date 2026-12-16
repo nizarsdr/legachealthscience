@@ -61,7 +61,7 @@ const vertex = /* glsl */ `
     // scroll-scrubbed assembly: each particle flies in on its own schedule,
     // swirling, so the figure builds up from dust as it scrolls into view
     float k = smoothstep(aSeed * 0.55, aSeed * 0.55 + 0.45, uScatter);
-    float sw = k * (1.4 + aSeed);
+    float sw = k * (0.35 + aSeed * 0.3);
     vec3 far = rotY(sw) * aFar;
     p = mix(p, far, k);
 
@@ -321,8 +321,7 @@ export function createField(canvas: HTMLCanvasElement, opts: { reduced: boolean 
     addEventListener("touchmove", onTouch, { passive: true });
     addEventListener("touchend", onTouchEnd, { passive: true });
   }
-  let lastScroll = scrollY;
-  let spinKick = 0;
+
 
   let resizeRaf = 0;
   const onResize = () => {
@@ -430,12 +429,8 @@ export function createField(canvas: HTMLCanvasElement, opts: { reduced: boolean 
 
     if (!opts.reduced) {
       u.uTime.value += dt;
-      // scrolling gives the figure a push, which then coasts out
-      const dy = scrollY - lastScroll;
-      lastScroll = scrollY;
-      if (inline) spinKick += Math.max(-0.08, Math.min(0.08, dy * 0.0025));
-      spinKick *= Math.pow(0.04, dt);
-      u.uSpin.value += dt * 0.22 + spinKick;
+      // phones turn slowly and steadily; scrolling does not spin them
+      u.uSpin.value += dt * (inline ? 0.12 : 0.22);
       mouse.x += (mouse.tx - mouse.x) * 0.04;
       mouse.y += (mouse.ty - mouse.y) * 0.04;
       u.uMouse.value = [mouse.x, mouse.y];
