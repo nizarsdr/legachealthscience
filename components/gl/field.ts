@@ -205,7 +205,7 @@ export function createField(canvas: HTMLCanvasElement, opts: { reduced: boolean 
   geometry.setAttribute("aSeed", new BufferAttribute(seeds, 1));
   // scattered positions: a wide, shallow cloud filling a full-width stage
   const far = new Float32Array(COUNT * 3);
-  for (let i = 0; i < COUNT; i++) far.set([(rnd() * 2 - 1) * 1.6, (rnd() * 2 - 1) * 1.05, (rnd() * 2 - 1) * 0.6], i * 3);
+  for (let i = 0; i < COUNT; i++) far.set([(rnd() * 2 - 1) * 1.15, (rnd() * 2 - 1) * 0.9, (rnd() * 2 - 1) * 0.5], i * 3);
   geometry.setAttribute("aFar", new BufferAttribute(far, 3));
 
   const material = new ShaderMaterial({
@@ -306,21 +306,6 @@ export function createField(canvas: HTMLCanvasElement, opts: { reduced: boolean 
     mouse.ty = (e.clientY / innerHeight) * 2 - 1;
   };
   addEventListener("pointermove", onPointer, { passive: true });
-  // phones: the finger tilts the figure while you scroll, and it settles back on release
-  const onTouch = (e: TouchEvent) => {
-    const t = e.touches[0];
-    if (!t) return;
-    mouse.tx = ((t.clientX / innerWidth) * 2 - 1) * 1.6;
-    mouse.ty = ((t.clientY / innerHeight) * 2 - 1) * 0.8;
-  };
-  const onTouchEnd = () => {
-    mouse.tx = 0;
-    mouse.ty = 0;
-  };
-  if (inlineMode) {
-    addEventListener("touchmove", onTouch, { passive: true });
-    addEventListener("touchend", onTouchEnd, { passive: true });
-  }
 
 
   let resizeRaf = 0;
@@ -396,7 +381,7 @@ export function createField(canvas: HTMLCanvasElement, opts: { reduced: boolean 
             const t = Math.min(1, Math.max(0, (x - a) / (z - a)));
             return t * t * (3 - 2 * t);
           };
-          const want = Math.max(sm(0.72, 1.1, c), 1 - sm(-0.1, 0.22, c));
+          const want = Math.max(sm(0.85, 1.15, c), 1 - sm(-0.2, 0.08, c));
           u.uScatter.value += (want - u.uScatter.value) * ease(0.0005, dt);
         }
       }
@@ -430,7 +415,7 @@ export function createField(canvas: HTMLCanvasElement, opts: { reduced: boolean 
     if (!opts.reduced) {
       u.uTime.value += dt;
       // phones turn slowly and steadily; scrolling does not spin them
-      u.uSpin.value += dt * (inline ? 0.12 : 0.22);
+      u.uSpin.value += dt * 0.22; // steady turn; scrolling does not push it
       mouse.x += (mouse.tx - mouse.x) * 0.04;
       mouse.y += (mouse.ty - mouse.y) * 0.04;
       u.uMouse.value = [mouse.x, mouse.y];
@@ -454,8 +439,6 @@ export function createField(canvas: HTMLCanvasElement, opts: { reduced: boolean 
     io.disconnect();
     themeObserver.disconnect();
     removeEventListener("pointermove", onPointer);
-    removeEventListener("touchmove", onTouch);
-    removeEventListener("touchend", onTouchEnd);
     removeEventListener("resize", onResize);
     geometry.dispose();
     material.dispose();
